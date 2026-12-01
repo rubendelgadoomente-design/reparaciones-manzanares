@@ -75,6 +75,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   // Ajustes puntuales por página según Search Console
   const pageOverrides: Record<string, { title: string; description: string }> = {
+    'cerrajero-colmenar-viejo': {
+      title: 'Cerrajeros en Colmenar Viejo 24h | Apertura sin Romper',
+      description: 'Cerrajeros 24h en Colmenar Viejo: abrimos puertas sin romper, cambiamos bombines y cerraduras, también en acorazadas. Llama al ' + PHONE_NUMBER + '.'
+    },
+    'cerrajero-collado-villalba': {
+      title: 'Cerrajeros en Collado Villalba 24h | Apertura sin Romper',
+      description: 'Cerrajería urgente en Collado Villalba: aperturas sin romper, cambio de bombín y cerraduras de portal y garaje. 24h: ' + PHONE_NUMBER + '.'
+    },
+    'cerrajero-guadarrama': {
+      title: 'Cerrajeros en Guadarrama 24h | Apertura sin Romper',
+      description: 'Cerrajeros 24h en Guadarrama: abrimos puertas sin romper, cerraduras bloqueadas por el frío y cambio de bombín. 24h: ' + PHONE_NUMBER + '.'
+    },
     'electricista-collado-villalba': {
       title: 'Electricistas en Collado Villalba | Averías y Cuadros',
       description: `¿Avería eléctrica en Collado Villalba? Cuadros, cortocircuitos y boletines con tarifas claras. ${LLEGADA}: ${PHONE_NUMBER}.`
@@ -227,7 +239,94 @@ const pintoresExtra = (loc: string): PageExtra => ({
   ]
 });
 
+// Cerrajería de urgencia (Kevin): las tres búsquedas de cerrajero con más volumen de la zona.
+const cerrajeroExtra = (loc: string, local: string, faqLocal: { q: string; a: string }): PageExtra => ({
+  h1: `Cerrajeros 24h`,
+  heading: `Cerrajeros en ${loc}: aperturas, cambio de bombín y cerraduras`,
+  paragraphs: [
+    `¿Te has quedado fuera de casa en ${loc}? Abrimos puertas de piso, chalet, garaje y trastero las 24 horas, también fines de semana y festivos. Si la puerta solo está cerrada de golpe, la abrimos sin romper nada; si tiene las vueltas echadas o el bombín está roto, te explicamos las opciones antes de tocarla.`,
+    local,
+    `Al llamar te damos una hora de llegada real. El precio depende del tipo de puerta y de cerradura, así que el cerrajero lo valora al llegar y te lo dice antes de empezar. Si hay que cambiar el bombín o la cerradura, también te da el precio en el momento y tú decides.`
+  ],
+  faqs: [
+    {
+      q: `¿Cuánto cuesta abrir una puerta en ${loc}?`,
+      a: `Una puerta cerrada de golpe (sin vueltas de llave) es la apertura más sencilla y la más barata. Si tiene las vueltas echadas, es una puerta acorazada o es de noche o festivo, el precio sube. El cerrajero te dice el precio al ver la puerta, antes de empezar, para que no haya sorpresas.`
+    },
+    {
+      q: `He perdido las llaves en ${loc}, ¿tengo que cambiar la cerradura?`,
+      a: `Si las llaves pueden estar en manos de otra persona (por ejemplo, si te han robado el bolso con el DNI), sí: lo más seguro es cambiar el bombín ese mismo día. Si solo se han perdido, cambiar el bombín es barato y te quita la duda. Lo hacemos al momento después de la apertura.`
+    },
+    faqLocal
+  ]
+});
+
+// Tejados (Nacho): temporada fuerte de noviembre a febrero.
+const tejadosExtra = (loc: string, local: string, faqLocal: { q: string; a: string }): PageExtra => ({
+  heading: `Tejados en ${loc}: goteras, tejas rotas y cambio de tejado`,
+  paragraphs: [
+    local,
+    `Antes de dar precio subimos al tejado, buscamos de dónde entra el agua y te enseñamos fotos de lo que hemos visto. Si basta con cambiar unas tejas o sellar la chimenea, te lo decimos y no te vendemos un tejado nuevo. Si el tejado ya no aguanta más parches, te proponemos el cambio integral con panel sándwich imitación teja, que aísla del frío y pesa mucho menos que la teja cerámica.`,
+    `Precios orientativos en ${loc} (sin IVA): reparación de una gotera o cambio de tejas sueltas, desde 150 €; limpieza de canalones, según metros y altura; cambio integral de tejado con panel sándwich, entre 50 y 90 € por m² según el estado de la madera y los remates. El precio exacto te lo damos cerrado y por escrito después de la visita, que es gratis.`
+  ],
+  faqs: [
+    {
+      q: `¿Venís a ver una gotera en ${loc} aunque sea pequeña?`,
+      a: `Sí. Una gotera pequeña es el mejor momento para arreglarla: si se deja, el agua pudre la madera de debajo y la reparación sale mucho más cara. Vamos, la localizamos y te damos el precio en la misma visita.`
+    },
+    faqLocal
+  ]
+});
+
 const pageExtras: Record<string, PageExtra> = {
+  'cerrajero-colmenar-viejo': cerrajeroExtra(
+    'Colmenar Viejo',
+    `Trabajamos en todo Colmenar Viejo: pisos de La Estación, Los Arcos, Santa Teresa o el centro, y chalets y adosados de Adelfillas, El Mirador o San Andrés. En los pisos lo más habitual es el portazo con las llaves dentro y el bombín que se atasca; en los chalets, además, la puerta de la parcela, el garaje y los candados del trastero o de la caseta.`,
+    {
+      q: `¿Abrís puertas acorazadas y de garaje en Colmenar Viejo?`,
+      a: `Sí. Abrimos puertas acorazadas, blindadas, de garaje y de trastero, además de las de piso normales. En una puerta acorazada te explicamos antes qué método vamos a usar y qué habría que cambiar después, si hiciera falta.`
+    }
+  ),
+  'cerrajero-collado-villalba': cerrajeroExtra(
+    'Collado Villalba',
+    `Trabajamos en todo Collado Villalba: pisos y portales de Los Belgas, Parque de la Coruña, El Gorronal o Villalba Pueblo, y chalets de Fontenebro, Cantos Altos o Las Suertes. En los bloques de pisos atendemos tanto viviendas como puertas de portal y de garaje comunitario, y en los chalets también la puerta de la parcela y la del garaje.`,
+    {
+      q: `¿Atendéis a comunidades de vecinos en Collado Villalba?`,
+      a: `Sí. Cambiamos cerraduras de portal, de garaje comunitario y de cuartos de contadores. Si eres administrador de fincas o presidente de la comunidad, llámanos y te damos presupuesto.`
+    }
+  ),
+  'cerrajero-guadarrama': cerrajeroExtra(
+    'Guadarrama',
+    `Trabajamos en todo Guadarrama, del casco antiguo y el Paseo de la Alameda a Prado San Juan, La Serranilla o Vallefresnos. Muchas casas de Guadarrama son segundas residencias: es habitual llegar el fin de semana y que la cerradura no gire por el frío o el óxido, o que se hayan quedado las llaves en Madrid. Abrimos y, si hace falta, cambiamos el bombín en el momento.`,
+    {
+      q: `La cerradura no gira por el frío, ¿qué hago?`,
+      a: `No fuerces la llave, porque se puede partir dentro. Calienta un poco la llave (nunca la cerradura con fuego) e inténtalo con suavidad. Si no gira, llámanos: abrimos sin romper y, si el bombín está dañado por el hielo o el óxido, lo cambiamos al momento.`
+    }
+  ),
+  'reparacion-tejados-collado-villalba': tejadosExtra(
+    'Collado Villalba',
+    `En Collado Villalba reparamos sobre todo tejados de chalets y adosados de Fontenebro, Cantos Altos, Las Suertes o Altavista, muchos de teja cerámica con 30 o 40 años. Con las heladas, las tejas se vuelven porosas y se rompen, y la cumbrera se mueve con el viento: es lo que más goteras da en la planta de arriba.`,
+    {
+      q: `¿Arregláis también los canalones y bajantes en Collado Villalba?`,
+      a: `Sí. Limpiamos canalones atascados por hojas (muy habitual en las urbanizaciones con pinos), recolocamos los que se han soltado y cambiamos los tramos rotos. Un canalón atascado es una causa frecuente de humedades en la fachada.`
+    }
+  ),
+  'reparacion-tejados-colmenar-viejo': tejadosExtra(
+    'Colmenar Viejo',
+    `En Colmenar Viejo trabajamos tanto en casas antiguas del casco histórico, con teja árabe y estructura de madera, como en chalets y adosados de Adelfillas, El Mirador o San Andrés. En las casas antiguas revisamos siempre la madera antes de presupuestar, porque una gotera vieja puede haberla dañado sin que se vea desde dentro.`,
+    {
+      q: `¿Hacéis tejados de porches, garajes y naves en Colmenar Viejo?`,
+      a: `Sí. Además de viviendas, reparamos y cambiamos tejados de porches, garajes, casetas y naves pequeñas. En estos casos el panel sándwich es una opción muy práctica porque se instala rápido y aísla bien.`
+    }
+  ),
+  'reparacion-tejados-guadarrama': tejadosExtra(
+    'Guadarrama',
+    `En Guadarrama la nieve se queda días en el tejado y el hielo abre las juntas: después de cada invierno salen goteras nuevas, sobre todo junto a chimeneas, limahoyas y cumbreras. Muchas casas son segundas residencias y la gotera se descubre tarde, cuando el techo ya tiene mancha. Por eso recomendamos una revisión del tejado en otoño.`,
+    {
+      q: `Tengo una segunda residencia en Guadarrama, ¿podéis revisar el tejado sin que yo esté?`,
+      a: `Sí. Quedamos para que nos abras o nos dejes acceso a la parcela, subimos al tejado y te mandamos por WhatsApp las fotos y el presupuesto. Si hay que reparar, te damos fecha y te avisamos al terminar con fotos del trabajo hecho.`
+    }
+  ),
   'pintor-collado-villalba': pintoresExtra('Collado Villalba'),
   'reformas-integrales-collado-villalba': reformasExtra(
     'Collado Villalba',
