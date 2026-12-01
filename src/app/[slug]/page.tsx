@@ -77,15 +77,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pageOverrides: Record<string, { title: string; description: string }> = {
     'cerrajero-colmenar-viejo': {
       title: 'Cerrajeros en Colmenar Viejo 24h | Apertura sin Romper',
-      description: 'Cerrajeros 24h en Colmenar Viejo: abrimos puertas sin romper, cambiamos bombines y cerraduras. Precio antes de salir. Llama al ' + PHONE_NUMBER + '.'
+      description: 'Cerrajeros 24h en Colmenar Viejo: abrimos puertas sin romper, cambiamos bombines y cerraduras, también en acorazadas. Llama al ' + PHONE_NUMBER + '.'
     },
     'cerrajero-collado-villalba': {
       title: 'Cerrajeros en Collado Villalba 24h | Apertura sin Romper',
-      description: 'Cerrajería urgente en Collado Villalba: aperturas sin romper, cambio de bombín y cerraduras de portal y garaje. Precio antes de salir: ' + PHONE_NUMBER + '.'
+      description: 'Cerrajería urgente en Collado Villalba: aperturas sin romper, cambio de bombín y cerraduras de portal y garaje. 24h: ' + PHONE_NUMBER + '.'
     },
     'cerrajero-guadarrama': {
       title: 'Cerrajeros en Guadarrama 24h | Apertura sin Romper',
-      description: 'Cerrajeros 24h en Guadarrama: abrimos puertas sin romper, cerraduras bloqueadas por el frío y cambio de bombín. Precio antes de salir: ' + PHONE_NUMBER + '.'
+      description: 'Cerrajeros 24h en Guadarrama: abrimos puertas sin romper, cerraduras bloqueadas por el frío y cambio de bombín. 24h: ' + PHONE_NUMBER + '.'
     },
     'electricista-collado-villalba': {
       title: 'Electricistas en Collado Villalba | Averías y Cuadros',
@@ -246,12 +246,12 @@ const cerrajeroExtra = (loc: string, local: string, faqLocal: { q: string; a: st
   paragraphs: [
     `¿Te has quedado fuera de casa en ${loc}? Abrimos puertas de piso, chalet, garaje y trastero las 24 horas, también fines de semana y festivos. Si la puerta solo está cerrada de golpe, la abrimos sin romper nada; si tiene las vueltas echadas o el bombín está roto, te explicamos las opciones antes de tocarla.`,
     local,
-    `Al llamar te decimos el precio de la apertura y una hora de llegada real, antes de que salga el cerrajero. Si tienes que cambiar la cerradura después, te damos el precio del bombín o de la cerradura nueva en el sitio y tú decides.`
+    `Al llamar te damos una hora de llegada real. El precio depende del tipo de puerta y de cerradura, así que el cerrajero lo valora al llegar y te lo dice antes de empezar. Si hay que cambiar el bombín o la cerradura, también te da el precio en el momento y tú decides.`
   ],
   faqs: [
     {
       q: `¿Cuánto cuesta abrir una puerta en ${loc}?`,
-      a: `Una puerta cerrada de golpe (sin vueltas de llave) es la apertura más sencilla y la más barata. Si tiene las vueltas echadas, es una puerta acorazada o es de noche o festivo, el precio sube. Te damos el precio exacto por teléfono antes de salir, para que no haya sorpresas.`
+      a: `Una puerta cerrada de golpe (sin vueltas de llave) es la apertura más sencilla y la más barata. Si tiene las vueltas echadas, es una puerta acorazada o es de noche o festivo, el precio sube. El cerrajero te dice el precio al ver la puerta, antes de empezar, para que no haya sorpresas.`
     },
     {
       q: `He perdido las llaves en ${loc}, ¿tengo que cambiar la cerradura?`,
