@@ -4,7 +4,7 @@ import { blogPosts } from '@/data/blogData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog de Reparaciones del Hogar y Consejos | Sierra de Madrid',
+  title: { absolute: 'Blog de Reparaciones y Consejos | Sierra de Madrid' },
   description: 'Guías prácticas de fontanería, electricidad, calderas y mantenimiento del hogar escritas por nuestro Equipo Técnico. Aprende a solucionar averías y ahorrar.',
   alternates: {
     canonical: 'https://www.reparacionesmanzanares.es/blog'

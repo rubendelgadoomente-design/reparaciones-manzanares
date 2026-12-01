@@ -8,6 +8,8 @@ export interface BlogPost {
   category: string;
   imageUrl: string;
   relatedServiceSlug: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -63,6 +65,8 @@ export const blogPosts: BlogPost[] = [
   
   {
     slug: "reparacion-persianas-mosquiteras-sierra-madrid-guia-precios",
+    seoTitle: "Persianas y Mosquiteras en la Sierra de Madrid: Precios",
+    seoDescription: "Precios 2026 y averías habituales de persianas y mosquiteras en la Sierra de Madrid: cintas, lamas, motores y mallas rotas. Pide presupuesto sin compromiso.",
     title: "Reparación de persianas en la Sierra de Madrid: Averías comunes, precios y cuándo cambiar la mosquitera",
     excerpt: "Guía completa sobre reparación de persianas y mosquiteras en chalets y viviendas de la Sierra Norte de Madrid. Averías más frecuentes, precios orientativos 2026 y consejos para el mantenimiento preventivo antes del invierno.",
     publishDate: "25 de Septiembre, 2026",
@@ -101,7 +105,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>2. Mosquiteras: tipos, averías y cuándo sustituirlas</h2>
 
-      <p>La Sierra de Madrid tiene un ecosistema natural extraordinario, pero eso incluye mosquitos, moscas y avispas durante los meses cálidos (mayo a octubre). En zonas cercanas a embalses como el de Santillana (<a href="/persianista-manzanares-el-real">Manzanares el Real</a>, <a href="/persianista-soto-del-real">Soto del Real</a>) o arroyos de montaña (<a href="/persianista-cercedilla">Cercedilla</a>, <a href="/persianista-los-molinos">Los Molinos</a>), las mosquiteras son imprescindibles.</p>
+      <p>La Sierra de Madrid tiene un ecosistema natural extraordinario, pero eso incluye mosquitos, moscas y avispas durante los meses cálidos (mayo a octubre). En zonas cercanas a embalses como el de Santillana (<a href="/persianista-manzanares-el-real">Manzanares el Real</a>, <a href="/persianista-soto-del-real">Soto del Real</a>) o arroyos de montaña (<a href="/persianista-cercedilla">Cercedilla</a>, <a href="/persianista-los-molinos">Los Molinos</a>), las mosquiteras son imprescindibles. Si vives en Miraflores o en Mataelpino, tienes los detalles en nuestras páginas de <a href="/persianista-miraflores-de-la-sierra">reparación de persianas y mosquiteras en Miraflores de la Sierra</a> y de <a href="/persianista-mataelpino">persianistas en Mataelpino</a>.</p>
 
       <h3>2.1 Tipos de mosquiteras y cuál elegir</h3>
       <ul>
@@ -240,7 +244,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2>5. Llama a un fontanero urgente autorizado</h2>
       <p>Una vez estabilizada la situación de emergencia, es momento de llamar a un servicio profesional calificado. Intentar reparar una tubería rota con parches de cinta adhesiva o masillas rápidas suele ser una solución temporal que tarde o temprano vuelve a fallar con consecuencias peores.</p>
-      <p>En <strong>Reparaciones Manzanares</strong> contamos con equipos de fontanería de urgencia distribuidos estratégicamente en la Sierra de Madrid (Manzanares el Real, Soto, Colmenar Viejo, etc.). Nos desplazamos en un tiempo promedio de 15 a 30 minutos con herramientas de última tecnología como cámaras de inspección y localizadores de fugas por ultrasonido, lo que nos permite reparar la avería sin picar paredes innecesariamente y garantizando el trabajo por escrito.</p>
+      <p>En <strong>Reparaciones Manzanares</strong> contamos con equipos de fontanería de urgencia distribuidos estratégicamente en la Sierra de Madrid (<a href="/fontanero-manzanares-el-real">Manzanares el Real</a>, <a href="/fontanero-soto-del-real">Soto del Real</a>, <a href="/fontanero-colmenar-viejo">Colmenar Viejo</a>, <a href="/fontanero-cercedilla">Cercedilla</a>, etc.). Al llamar te damos una hora de llegada real, cortamos la fuga y te explicamos la reparación y su precio antes de empezar, con el trabajo garantizado por escrito. Y si lo que tienes es un atasco, también hacemos <a href="/fontanero-soto-del-real">desatascos y desatrancos en Soto del Real</a> y en el resto de la sierra.</p></p>
       <p>Recuerda que si dispones de seguro de hogar, es fundamental realizar fotografías detalladas del origen de la fuga y de todos los daños causados a muebles o enseres para agilizar la reclamación y la cobertura de los gastos de fontanería e indemnizaciones por siniestro.</p>
     `
   },
@@ -317,6 +321,9 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Cuidado con las tarifas excesivamente baratas por teléfono:</strong> Algunas webs fraudulentas anuncian "visita a 19€" para conseguir entrar en tu domicilio y luego cobrar cientos de euros en conceptos inventados. La transparencia total desde el primer contacto es la mejor señal de confianza.</li>
         <li><strong>Pide siempre factura legal:</strong> La factura es tu único documento de garantía legal ante cualquier reclamación o para tramitar el reembolso con tu seguro de hogar.</li>
       </ol>
+
+      <h2>5. Fontanero urgente en la Sierra de Madrid</h2>
+      <p>Si estás en la sierra, te atendemos sin intermediarios y con precio cerrado antes de empezar. Tienes los detalles de cada pueblo en nuestras páginas de <a href="/fontanero-soto-del-real">desatascos y fontanero en Soto del Real</a>, <a href="/fontanero-colmenar-viejo">desatascos urgentes en Colmenar Viejo</a>, <a href="/fontanero-cercedilla">desatascos y desatrancos en Cercedilla</a> y <a href="/fontanero-manzanares-el-real">fontanero en Manzanares el Real</a>.</p>
     `
   },
   {

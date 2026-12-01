@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: 'Artículo no encontrado' };
 
   return {
-    title: `${post.title} | Consejos de Expertos`,
-    description: post.excerpt,
+    title: { absolute: post.seoTitle ?? post.title },
+    description: post.seoDescription ?? post.excerpt,
     alternates: {
       canonical: `https://www.reparacionesmanzanares.es/blog/${resolvedParams.slug}`
     }
@@ -164,7 +164,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Llamar Ahora
               </a>
               <span style={{ display: 'block', fontSize: '0.8rem', color: '#94A3B8', marginTop: '1rem' }}>
-                Llegada en 15 - 30 minutos
+                Te damos hora de llegada al llamar
               </span>
             </div>
 

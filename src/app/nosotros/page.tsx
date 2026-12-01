@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { portfolioItems } from '@/data/portfolioData';
 
 export const metadata: Metadata = {
-  title: 'Sobre Nosotros | Reparaciones Manzanares',
+  title: { absolute: 'Sobre Nosotros | Reparaciones Manzanares' },
   description: 'Conoce a Reparaciones Manzanares. Más de 15 años ofreciendo servicio técnico autorizado de calderas, fontanería, electricidad y climatización en la Sierra de Madrid.',
   alternates: {
     canonical: 'https://www.reparacionesmanzanares.es/nosotros'

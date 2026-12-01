@@ -9,7 +9,7 @@ const PHONE_RAW = "919930963";
 const WA_LINK = `https://wa.me/34${PHONE_RAW}?text=Hola,%20necesito%20informaci%C3%B3n%20sobre%20un%20servicio%20de%20reparaci%C3%B3n.`;
 
 export const metadata: Metadata = {
-  title: 'Reparaciones Manzanares | Fontanería, Electricidad, Cerrajería',
+  title: { absolute: 'Reparaciones Manzanares | Fontanería, Electricidad, Cerrajería' },
   description: '¿Buscas reparaciones del hogar en Manzanares el Real y la Sierra? Fontanería, electricidad y cerrajería de urgencia 24h. Llama al 919 930 963.',
   alternates: {
     canonical: 'https://www.reparacionesmanzanares.es'
@@ -319,7 +319,7 @@ export default function Home() {
             </div>
             <h2 style={{ fontSize: '2.5rem', color: 'var(--color-primary)' }}>Donde Prestamos Servicio en la Sierra</h2>
             <p style={{ color: 'var(--color-text-muted)', fontSize: '1.15rem', maxWidth: '650px', margin: '0 auto', lineHeight: 1.6 }}>
-              Tenemos técnicos residiendo en los principales municipios para poder dar asistencia de urgencia en menos de 30 minutos.
+              Tenemos técnicos residiendo en los principales municipios para poder dar asistencia de urgencia lo antes posible. Al llamar te damos una hora de llegada real.
             </p>
           </div>
 
@@ -465,6 +465,9 @@ export default function Home() {
                    className="btn" style={{ backgroundColor: '#25D366', color: 'white', fontSize: '1.1rem', padding: '1rem 2rem' }}>
                   💬 Enviar WhatsApp
                 </a>
+                <Link href="/reformas-banos-manzanares-el-real" className="btn" style={{ backgroundColor: 'transparent', border: '2px solid white', color: 'white', fontSize: '1.1rem', padding: '1rem 2rem' }}>
+                  🛁 Presupuesto cerrado para reformar tu baño
+                </Link>
               </div>
             </div>
           </div>

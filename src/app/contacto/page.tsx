@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contacto | Reparaciones Manzanares',
+  title: { absolute: 'Contacto | Reparaciones Manzanares' },
   description: 'Solicita tu presupuesto gratuito para reparaciones de fontanería, electricidad o cerrajería en la Sierra de Madrid. Atención 24h para urgencias.',
   alternates: {
     canonical: 'https://www.reparacionesmanzanares.es/contacto'
