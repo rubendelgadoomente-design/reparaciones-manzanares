@@ -52,6 +52,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
 
+  // Página única hecha a mano (no es pueblo de la plantilla)
+  routes.push({
+    url: `${baseUrl}/reformas-tres-cantos`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  });
+
   // Blog dynamic posts routes
   blogPosts.forEach(post => {
     routes.push({

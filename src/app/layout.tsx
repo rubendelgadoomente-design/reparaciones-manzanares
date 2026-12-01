@@ -421,6 +421,7 @@ export default function RootLayout({
                 <li><a href="/fontanero-soto-del-real" style={{ color: '#A0AEC0', textDecoration: 'none', fontSize: '0.85rem' }}>Soto</a></li>
                 <li><a href="/fontanero-moralzarzal" style={{ color: '#A0AEC0', textDecoration: 'none', fontSize: '0.85rem' }}>Moralzarzal</a></li>
                 <li><a href="/fontanero-guadarrama" style={{ color: '#A0AEC0', textDecoration: 'none', fontSize: '0.85rem' }}>Guadarrama</a></li>
+                <li><a href="/reformas-tres-cantos" style={{ color: '#A0AEC0', textDecoration: 'none', fontSize: '0.85rem' }}>Reformas Tres Cantos</a></li>
               </ul>
             </div>
           </div>
