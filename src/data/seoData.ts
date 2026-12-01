@@ -13,7 +13,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "15 minutos",
     "localReferences": "cerca del Castillo de los Mendoza y los accesos a La Pedriza",
     "neighborhoods": "casco antiguo, urbanización Peña El Gato, El Mirador, Los Tomillares, El Caloco, La Pedriza, y la zona de la Ermita de Nuestra Señora de la Peña Sacra",
-    "uniqueContent": "Como empresa local con sede y raíces en Manzanares el Real, conocemos en profundidad cada calle y urbanización de este histórico municipio a los pies de La Pedriza. Respondemos en menos de 15 minutos en el núcleo urbano cerca del Castillo de los Mendoza, así como en las zonas residenciales más alejadas como El Mirador, Peña El Gato, El Caloco o Los Tomillares. Las viviendas de esta zona, que combinan chalets unifamiliares con jardines y edificaciones tradicionales de piedra, suelen requerir servicios especializados de desatascos por raíces, mantenimiento de acometidas generales de agua, y boletines eléctricos para ampliaciones de potencia. Nuestro compromiso es ofrecer a los vecinos de Manzanares un servicio inmediato, sin intermediarios, a precios competitivos y con la máxima garantía profesional.",
+    "uniqueContent": "Como empresa local con sede y raíces en Manzanares el Real, conocemos en profundidad cada calle y urbanización de este histórico municipio a los pies de La Pedriza. Damos servicio en el núcleo urbano cerca del Castillo de los Mendoza, así como en las zonas residenciales más alejadas como El Mirador, Peña El Gato, El Caloco o Los Tomillares. Las viviendas de esta zona, que combinan chalets unifamiliares con jardines y edificaciones tradicionales de piedra, suelen requerir servicios especializados de desatascos por raíces, mantenimiento de acometidas generales de agua, y boletines eléctricos para ampliaciones de potencia. Nuestro compromiso es ofrecer a los vecinos de Manzanares un servicio inmediato, sin intermediarios, a precios competitivos y con la máxima garantía profesional.",
     "nearbyLocations": [
       "Soto del Real",
       "El Boalo",
@@ -26,7 +26,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "20 minutos",
     "localReferences": "junto a la Basílica y el Parque de los Héroes",
     "neighborhoods": "La Estación, El Mirador, Los Arcos, Adelfillas, San Andrés, Portachuelo, Santa Teresa, El Cerrillo, y el casco histórico",
-    "uniqueContent": "Colmenar Viejo es uno de los mayores núcleos de población a los que damos cobertura desde la M-607. Nos desplazamos con rapidez (menos de 20 minutos) a las nuevas zonas residenciales de Adelfillas y El Mirador, además de las calles estrechas y tradicionales del centro histórico, la Basílica de la Asunción de Nuestra Señora o el Parque de los Héroes. Los problemas más habituales aquí incluyen la baja presión de agua en las plantas superiores de pisos, fallos de calefacción en viviendas que usan gas natural, e incidencias de cortocircuitos en instalaciones del barrio de La Estación o Los Arcos. Contamos con un equipo técnico especializado en desatascos de bajantes comunitarias y reparación de calderas multimarca listo para intervenir los 365 días del año.",
+    "uniqueContent": "Colmenar Viejo es uno de los mayores núcleos de población a los que damos cobertura desde la M-607. Nos desplazamos con rapidez a las nuevas zonas residenciales de Adelfillas y El Mirador, además de las calles estrechas y tradicionales del centro histórico, la Basílica de la Asunción de Nuestra Señora o el Parque de los Héroes. Los problemas más habituales aquí incluyen la baja presión de agua en las plantas superiores de pisos, fallos de calefacción en viviendas que usan gas natural, e incidencias de cortocircuitos en instalaciones del barrio de La Estación o Los Arcos. Contamos con un equipo técnico especializado en desatascos de bajantes comunitarias y reparación de calderas multimarca listo para intervenir los 365 días del año.",
     "nearbyLocations": [
       "Manzanares el Real",
       "Soto del Real",
@@ -39,7 +39,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "15 minutos",
     "localReferences": "por el eje de la A-6 y el polígono P-29",
     "neighborhoods": "Los Belgas, Parque de la Coruña, Villalba Pueblo, El Gorronal, Cantos Altos, Las Suertes, Fontenebro, Altavista, y el área del Polígono P-29",
-    "uniqueContent": "Collado Villalba, considerada la capital comercial y neurálgica de la sierra, requiere un servicio de urgencias ágil debido a su alta densidad de comercios y comunidades de vecinos. Atendemos a clientes residenciales y comerciales en el Polígono P-29, El Gorronal, Los Belgas y Parque de la Coruña en menos de 15 minutos. Las viviendas en Villalba Pueblo o las exclusivas parcelas de Fontenebro presentan retos diferentes, desde averías eléctricas complejas hasta mantenimiento de calderas de gasoil de gran capacidad. Ofrecemos a los vecinos de Collado Villalba soluciones eficaces, como inspección de tuberías con cámara en locales del centro y servicios urgentes de cerrajería en caso de pérdida de llaves o persianas bloqueadas.",
+    "uniqueContent": "Collado Villalba, considerada la capital comercial y neurálgica de la sierra, requiere un servicio de urgencias ágil debido a su alta densidad de comercios y comunidades de vecinos. Atendemos a clientes residenciales y comerciales en el Polígono P-29, El Gorronal, Los Belgas y Parque de la Coruña. Las viviendas en Villalba Pueblo o las exclusivas parcelas de Fontenebro presentan retos diferentes, desde averías eléctricas complejas hasta mantenimiento de calderas de gasoil de gran capacidad. Ofrecemos a los vecinos de Collado Villalba soluciones eficaces, como inspección de tuberías con cámara en locales del centro y servicios urgentes de cerrajería en caso de pérdida de llaves o persianas bloqueadas.",
     "nearbyLocations": [
       "Alpedrete",
       "Moralzarzal",
@@ -54,7 +54,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "15 minutos",
     "localReferences": "junto a la Plaza de Toros cubierta y la carretera de Mataelpino",
     "neighborhoods": "casco urbano, Las Hachuelas, urbanización El Retamar, La Oca, Capellanía, Olivar de Mirabal, Las Penuelas, y Los Jarales",
-    "uniqueContent": "En Moralzarzal prestamos un servicio cercano y eficiente a todas las familias de este dinámico municipio. Nos desplazamos por la carretera de Mataelpino y la M-607 para dar cobertura rápida en Las Hachuelas, El Retamar, Capellanía y Olivar de Mirabal. Al tratarse de una zona con abundantes chalets familiares con sistemas de calefacción individual, las averías más recurrentes en invierno son los bloqueos de calderas de gasoil y gas natural, así como las fugas en circuitos de calefacción por suelo radiante. Garantizamos tiempos de llegada de unos 15 minutos, con tarifas locales transparentes y repuestos de alta calidad para que la tranquilidad de tu hogar no se vea interrumpida por una avería inesperada.",
+    "uniqueContent": "En Moralzarzal prestamos un servicio cercano y eficiente a todas las familias de este dinámico municipio. Nos desplazamos por la carretera de Mataelpino y la M-607 para dar cobertura rápida en Las Hachuelas, El Retamar, Capellanía y Olivar de Mirabal. Al tratarse de una zona con abundantes chalets familiares con sistemas de calefacción individual, las averías más recurrentes en invierno son los bloqueos de calderas de gasoil y gas natural, así como las fugas en circuitos de calefacción por suelo radiante. Al llamar te damos una hora de llegada real, con tarifas locales transparentes y repuestos de alta calidad para que la tranquilidad de tu hogar no se vea interrumpida por una avería inesperada.",
     "nearbyLocations": [
       "Collado Villalba",
       "Alpedrete",
@@ -69,7 +69,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "20 minutos",
     "localReferences": "cerca de las antiguas canteras de piedra y el Ayuntamiento",
     "neighborhoods": "Mataespesa, Los Llanos, El Cañal, Valdencina, Los Negrales, La Laja, y la zona de la Estación",
-    "uniqueContent": "Nuestra cobertura en Alpedrete abarca desde las tradicionales construcciones de piedra del casco antiguo hasta las urbanizaciones de Mataespesa, Los Llanos y Los Negrales. Conocemos perfectamente la infraestructura hídrica y eléctrica local, lo que nos permite resolver averías de forma más rápida y precisa. Los problemas de presión, calcificación de tuberías y mantenimiento de termos eléctricos son comunes en las viviendas de esta zona. Además, las instalaciones eléctricas de los chalets de Mataespesa requieren con frecuencia revisiones de cuadros y actualización de sistemas diferenciales para evitar saltos inesperados de luz. Garantizamos un servicio profesional en 20 minutos.",
+    "uniqueContent": "Nuestra cobertura en Alpedrete abarca desde las tradicionales construcciones de piedra del casco antiguo hasta las urbanizaciones de Mataespesa, Los Llanos y Los Negrales. Conocemos perfectamente la infraestructura hídrica y eléctrica local, lo que nos permite resolver averías de forma más rápida y precisa. Los problemas de presión, calcificación de tuberías y mantenimiento de termos eléctricos son comunes en las viviendas de esta zona. Además, las instalaciones eléctricas de los chalets de Mataespesa requieren con frecuencia revisiones de cuadros y actualización de sistemas diferenciales para evitar saltos inesperados de luz. Garantizamos un servicio profesional y te damos hora de llegada al llamar.",
     "nearbyLocations": [
       "Collado Villalba",
       "Guadarrama",
@@ -82,7 +82,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "25 minutos",
     "localReferences": "junto a la Plaza Mayor y la antigua carretera de Los Leones",
     "neighborhoods": "Prado San Juan, La Serranilla, Vallefresnos, Las Cabezuelas, Los Jarales, el casco antiguo y el área del Paseo de la Alameda",
-    "uniqueContent": "Guadarrama se caracteriza por inviernos muy fríos que exigen que las calderas y los sistemas de fontanería funcionen a la perfección. Damos asistencia urgente en urbanizaciones como La Serranilla, Vallefresnos y Prado San Juan, además de en los comercios del centro histórico. Nos especializamos en la reparación inmediata de calderas Junkers, Saunier Duval y Baxi, así como en desatascos de tuberías exteriores congeladas y reparación de humedades. Si vives en la zona del Paseo de la Alameda o en las laderas residenciales, nuestros técnicos locales te garantizarán una atención en 25 minutos sin costes de desplazamiento desorbitados y con total garantía oficial.",
+    "uniqueContent": "Guadarrama se caracteriza por inviernos muy fríos que exigen que las calderas y los sistemas de fontanería funcionen a la perfección. Damos asistencia urgente en urbanizaciones como La Serranilla, Vallefresnos y Prado San Juan, además de en los comercios del centro histórico. Nos especializamos en la reparación inmediata de calderas Junkers, Saunier Duval y Baxi, así como en desatascos de tuberías exteriores congeladas y reparación de humedades. Si vives en la zona del Paseo de la Alameda o en las laderas residenciales, nuestros técnicos locales te garantizarán una atención rápida sin costes de desplazamiento desorbitados y con total garantía oficial.",
     "nearbyLocations": [
       "Alpedrete",
       "Los Molinos",
@@ -95,7 +95,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "10 minutos",
     "localReferences": "por la rotonda principal y el nudo de la M-607",
     "neighborhoods": "Las Portilleras, Los Berrocales, El Terronal, urbanización El Guerrero, y el centro urbano en torno al nudo de la M-607",
-    "uniqueContent": "Cerceda representa un punto estratégico para nuestro equipo técnico. Gracias a su cercanía a la M-607, llegamos en menos de 10 minutos a cualquier aviso en Las Portilleras, Los Berrocales o El Terronal. Muchos chalets de la zona cuentan con amplios jardines que requieren mantenimiento en las arquetas de saneamiento y sistemas de riego para evitar fugas subterráneas. También ofrecemos reparaciones de electricidad en cuadros de luz exteriores y sustitución de bombines de seguridad por modelos anti-bumping en puertas de entrada de chalets, asegurando la tranquilidad de los vecinos de este apacible núcleo de El Boalo.",
+    "uniqueContent": "Cerceda representa un punto estratégico para nuestro equipo técnico. Gracias a su cercanía a la M-607, llegamos con rapidez a cualquier aviso en Las Portilleras, Los Berrocales o El Terronal. Muchos chalets de la zona cuentan con amplios jardines que requieren mantenimiento en las arquetas de saneamiento y sistemas de riego para evitar fugas subterráneas. También ofrecemos reparaciones de electricidad en cuadros de luz exteriores y sustitución de bombines de seguridad por modelos anti-bumping en puertas de entrada de chalets, asegurando la tranquilidad de los vecinos de este apacible núcleo de El Boalo.",
     "nearbyLocations": [
       "El Boalo",
       "Mataelpino",
@@ -110,7 +110,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "10 minutos",
     "localReferences": "cerca de la ermita de San Isidro y a las faldas de La Maliciosa",
     "neighborhoods": "casco urbano principal, El Reajo del Roble, El Cerrillo, urbanización San Muriel, y la zona de la Ermita de San Isidro",
-    "uniqueContent": "En El Boalo, situado a las faldas de La Maliciosa, prestamos un servicio especializado en viviendas unifamiliares e instalaciones rurales. Cubrimos el núcleo urbano principal, San Muriel y El Reajo del Roble con un tiempo de respuesta de 10 minutos. Entendemos las particularidades de los sistemas de calefacción de la zona (aerotermia, pellets, gasoil y gas natural) y realizamos mantenimientos exhaustivos para prevenir averías por congelación. Nuestros fontaneros y electricistas locales resuelven desde problemas de derivaciones eléctricas causadas por humedad en jardines hasta desatascos en bajantes obstruidas por raíces o sedimentos minerales típicos del agua de la sierra.",
+    "uniqueContent": "En El Boalo, situado a las faldas de La Maliciosa, prestamos un servicio especializado en viviendas unifamiliares e instalaciones rurales. Cubrimos el núcleo urbano principal, San Muriel y El Reajo del Roble. Entendemos las particularidades de los sistemas de calefacción de la zona (aerotermia, pellets, gasoil y gas natural) y realizamos mantenimientos exhaustivos para prevenir averías por congelación. Nuestros fontaneros y electricistas locales resuelven desde problemas de derivaciones eléctricas causadas por humedad en jardines hasta desatascos en bajantes obstruidas por raíces o sedimentos minerales típicos del agua de la sierra.",
     "nearbyLocations": [
       "Cerceda",
       "Mataelpino",
@@ -125,7 +125,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "15 minutos",
     "localReferences": "junto a la plaza del pueblo y los inicios de las rutas de montaña",
     "neighborhoods": "el centro histórico, El Berzalejo, Vista Real, urbanización Los Portalillos, y las laderas altas de la montaña",
-    "uniqueContent": "Mataelpino destaca por su altitud, lo que expone a sus viviendas a bajas temperaturas invernales extremas. Por ello, nuestro servicio en Vista Real, El Berzalejo y Los Portalillos está altamente especializado en la reparación de calderas de urgencia y protección de tuberías de agua. Solucionamos roturas de tuberías exteriores por heladas en tiempo récord y purgado de circuitos de calefacción que no calientan uniformemente. También ofrecemos servicios de cerrajería para abrir cerraduras bloqueadas por el frío y automatización de persianas para mejorar el aislamiento térmico de los hogares de Mataelpino en menos de 15 minutos.",
+    "uniqueContent": "Mataelpino destaca por su altitud, lo que expone a sus viviendas a bajas temperaturas invernales extremas. Por ello, nuestro servicio en Vista Real, El Berzalejo y Los Portalillos está altamente especializado en la reparación de calderas de urgencia y protección de tuberías de agua. Solucionamos roturas de tuberías exteriores por heladas en tiempo récord y purgado de circuitos de calefacción que no calientan uniformemente. También ofrecemos servicios de cerrajería para abrir cerraduras bloqueadas por el frío y automatización de persianas para mejorar el aislamiento térmico de los hogares de Mataelpino.",
     "nearbyLocations": [
       "El Boalo",
       "Cerceda",
@@ -138,7 +138,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "20 minutos",
     "localReferences": "a un paso del Paseo de San Sebastián y la Iglesia",
     "neighborhoods": "casco urbano, Las Mercedes, El Carrizo, Vista Real, Los Escoriales, y la zona del Cerro de las Cabezas",
-    "uniqueContent": "Becerril de la Sierra es un destino residencial destacado en el que atendemos incidencias de fontanería, calefacción y electricidad tanto en viviendas de fin de semana como de residencia habitual. Damos cobertura en Las Mercedes, El Carrizo y Los Escoriales en menos de 20 minutos. Realizamos sustitución de calderas antiguas por modelos de condensación de bajo consumo, reparación de fugas de agua ocultas mediante geófonos y renovación de cuadros eléctricos antiguos sin toma de tierra para adaptarlos a las normativas de seguridad actuales de la Comunidad de Madrid.",
+    "uniqueContent": "Becerril de la Sierra es un destino residencial destacado en el que atendemos incidencias de fontanería, calefacción y electricidad tanto en viviendas de fin de semana como de residencia habitual. Damos cobertura en Las Mercedes, El Carrizo y Los Escoriales. Realizamos sustitución de calderas antiguas por modelos de condensación de bajo consumo, reparación de fugas de agua ocultas mediante geófonos y renovación de cuadros eléctricos antiguos sin toma de tierra para adaptarlos a las normativas de seguridad actuales de la Comunidad de Madrid.",
     "nearbyLocations": [
       "Mataelpino",
       "Navacerrada",
@@ -151,7 +151,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "25 minutos",
     "localReferences": "cerca del acceso al embalse y la subida al puerto de montaña",
     "neighborhoods": "casco histórico, urbanización Reajo del Cabo, La Barranca, el entorno del Embalse de Navacerrada, y la zona del Puerto",
-    "uniqueContent": "Como uno de los municipios más altos y turísticos de la sierra madrileña, Navacerrada exige un servicio de reparaciones rápido y altamente técnico, capaz de operar bajo condiciones climáticas adversas de nieve y hielo. Asistimos a comercios de restauración del centro y a chalets residenciales del Reajo del Cabo y del Embalse en menos de 25 minutos. Nos encargamos de desatascos urgentes en redes de saneamiento, puestas a punto de quemadores de calderas de gasoil, reparación de termos eléctricos de alta capacidad y servicios de cerrajería de urgencia para locales y viviendas las 24 horas.",
+    "uniqueContent": "Como uno de los municipios más altos y turísticos de la sierra madrileña, Navacerrada exige un servicio de reparaciones rápido y altamente técnico, capaz de operar bajo condiciones climáticas adversas de nieve y hielo. Asistimos a comercios de restauración del centro y a chalets residenciales del Reajo del Cabo y del Embalse. Nos encargamos de desatascos urgentes en redes de saneamiento, puestas a punto de quemadores de calderas de gasoil, reparación de termos eléctricos de alta capacidad y servicios de cerrajería de urgencia para locales y viviendas las 24 horas.",
     "nearbyLocations": [
       "Becerril de la Sierra",
       "Cercedilla",
@@ -164,7 +164,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "30 minutos",
     "localReferences": "junto a la estación de tren y el inicio del Valle de la Fuenfría",
     "neighborhoods": "Los Gavilanes, Las Dehesas, Camorritos, El Ventorrillo, el centro del pueblo y las inmediaciones de la estación",
-    "uniqueContent": "Cercedilla, con su emblemático Valle de la Fuenfría y zonas históricas como Camorritos, Las Dehesas y Los Gavilanes, cuenta con nuestro equipo técnico especializado en edificaciones antiguas y de montaña. Atendemos problemas de instalaciones eléctricas obsoletas que sufren sobrecargas por el uso de radiadores eléctricos, averías en calderas de biomasa y leña, y fugas de agua en tuberías de cobre o plomo antiguas. Nos desplazamos en 30 minutos, proporcionando soluciones modernas que respetan la estética y estructura tradicional de piedra de estas emblemáticas viviendas serranas.",
+    "uniqueContent": "Cercedilla, con su emblemático Valle de la Fuenfría y zonas históricas como Camorritos, Las Dehesas y Los Gavilanes, cuenta con nuestro equipo técnico especializado en edificaciones antiguas y de montaña. Atendemos problemas de instalaciones eléctricas obsoletas que sufren sobrecargas por el uso de radiadores eléctricos, averías en calderas de biomasa y leña, y fugas de agua en tuberías de cobre o plomo antiguas. Nos desplazamos hasta allí proporcionando soluciones modernas que respetan la estética y estructura tradicional de piedra de estas emblemáticas viviendas serranas.",
     "nearbyLocations": [
       "Los Molinos",
       "Navacerrada",
@@ -176,7 +176,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "25 minutos",
     "localReferences": "cerca de la parroquia de la Purísima Concepción",
     "neighborhoods": "casco urbano, barrio de la Estación, Matarrubia, San José, Majadillas, y las faldas de La Peñota",
-    "uniqueContent": "Los Molinos goza de una ubicación privilegiada en la sierra, donde ofrecemos asistencia de mantenimiento general y reparaciones del hogar en Matarrubia, San José y el barrio de la Estación. Atendemos incidencias en 25 minutos, resolviendo problemas de atascos en fregaderos y baños, averías de fontanería en jardines y piscinas, y cortocircuitos eléctricos. También prestamos un servicio especializado de persianas, cambiando cintas deshilachadas o lamas rotas que suelen estropearse por la exposición al viento del puerto de Guadarrama.",
+    "uniqueContent": "Los Molinos goza de una ubicación privilegiada en la sierra, donde ofrecemos asistencia de mantenimiento general y reparaciones del hogar en Matarrubia, San José y el barrio de la Estación. Atendemos incidencias resolviendo problemas de atascos en fregaderos y baños, averías de fontanería en jardines y piscinas, y cortocircuitos eléctricos. También prestamos un servicio especializado de persianas, cambiando cintas deshilachadas o lamas rotas que suelen estropearse por la exposición al viento del puerto de Guadarrama.",
     "nearbyLocations": [
       "Guadarrama",
       "Cercedilla",
@@ -189,7 +189,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "25 minutos",
     "localReferences": "junto a la histórica Fuente Nueva y el puerto de la Morcuera",
     "neighborhoods": "casco antiguo, urbanización Los Endrinales, El Lanchar, Las Playas, y el entorno de la carretera de Soto",
-    "uniqueContent": "Miraflores de la Sierra, situado junto al histórico puerto de la Morcuera y la Fuente Nueva, tiene una alta demanda de mantenimiento en segundas residencias. Atendemos avisos en Los Endrinales, El Lanchar y el centro urbano en 25 minutos. Nos especializamos en la puesta a punto de calderas que han estado apagadas durante largas temporadas, reparación de cisternas y fugas de agua en baños y cocinas, y cambio de cerraduras para mejorar la seguridad antirrobo con bombines de alta protección. Garantizamos un trabajo rápido, limpio y con repuestos originales homologados.",
+    "uniqueContent": "Miraflores de la Sierra, situado junto al histórico puerto de la Morcuera y la Fuente Nueva, tiene una alta demanda de mantenimiento en segundas residencias. Atendemos avisos en Los Endrinales, El Lanchar y el centro urbano. Nos especializamos en la puesta a punto de calderas que han estado apagadas durante largas temporadas, reparación de cisternas y fugas de agua en baños y cocinas, y cambio de cerraduras para mejorar la seguridad antirrobo con bombines de alta protección. Garantizamos un trabajo rápido, limpio y con repuestos originales homologados.",
     "nearbyLocations": [
       "Soto del Real",
       "Manzanares el Real",
@@ -201,7 +201,7 @@ export const locationsData: LocationData[] = [
     "timeToArrive": "15 minutos",
     "localReferences": "cerca del anillo ciclista y el viaducto",
     "neighborhoods": "casco urbano, Peña Real, Sotosierra, urbanización La Santillana, Lomas de Soto, y Los Rancajales",
-    "uniqueContent": "En Soto del Real, un municipio residencial de gran tamaño junto al embalse de Santillana, realizamos intervenciones diarias en Sotosierra, Peña Real y Lomas de Soto. Llegamos en menos de 15 minutos desde Manzanares el Real. Las familias de Soto confían en nosotros para el mantenimiento de calderas de gas condensación de marcas líderes (Vaillant, Junkers), instalación de cuadros eléctricos con protección contra sobretensiones permanentes y transitorias, y servicios de fontanería para corregir la cal en tuberías y cambiar grifería. Ofrecemos presupuestos sin compromiso y una garantía inigualable de satisfacción.",
+    "uniqueContent": "En Soto del Real, un municipio residencial de gran tamaño junto al embalse de Santillana, realizamos intervenciones diarias en Sotosierra, Peña Real y Lomas de Soto. Nos tienes muy cerca, en Manzanares el Real. Las familias de Soto confían en nosotros para el mantenimiento de calderas de gas condensación de marcas líderes (Vaillant, Junkers), instalación de cuadros eléctricos con protección contra sobretensiones permanentes y transitorias, y servicios de fontanería para corregir la cal en tuberías y cambiar grifería. Ofrecemos presupuestos sin compromiso y una garantía inigualable de satisfacción.",
     "nearbyLocations": [
       "Manzanares el Real",
       "Miraflores de la Sierra",
@@ -243,14 +243,14 @@ export const services: Service[] = [
       "Las averías en los sistemas de fontanería doméstica y comercial requieren siempre de una rápida y precisa intervención técnica para mitigar siniestros de gravedad en las estructuras de la vivienda. En la zona norte de Madrid, las instalaciones de suministro de agua potable y saneamiento están expuestas a retos particulares derivados de la configuración geológica local y los contrastes climáticos. Un atasco en una arqueta o una fisura por dilatación térmica puede derivar de forma repentina en filtraciones severas que afecten a la habitabilidad.",
       "La dureza y composición mineral de los recursos hídricos en determinadas zonas de la sierra puede favorecer la calcificación progresiva de la red de tuberías de cobre o la degradación de materiales antiguos como el plomo. Esto acelera la aparición de fugas ocultas que reducen notablemente el caudal disponible y causan molestas pérdidas de presión en los sanitarios del inmueble. El uso de materiales poliméricos de última generación, tales como el polietileno reticulado (PEX) y el multicapa, proporciona una flexibilidad y resistencia excepcionales contra las heladas de la montaña.",
       "Para la localización exacta de pérdidas de caudal sin intervenciones destructivas innecesarias, empleamos instrumentación de alta tecnología que incluye geófonos de contacto por ultrasonidos, correladores electroacústicos y cámaras termográficas de alta definición. Este despliegue instrumental nos permite precisar de forma milimétrica el punto exacto de la rotura bajo soleras o tras tabiques. De esta forma minimizamos la necesidad de picar paramentos y reducimos drásticamente los plazos de ejecución del trabajo.",
-      "En el campo de los desatascos, el uso de maquinaria electromecánica de espirales flexibles combinada con equipos de hidropresión de agua permite restablecer la sección interna original de la tubería sin dañar sus paredes. La inspección mediante cámara de empuje con cabezal autonivelante y emisor de radiofrecuencia nos revela con total nitidez la presencia de raíces intrusivas, sedimentos de jabón solidificado u objetos sólidos acumulados en las bajantes de la finca.",
+      "Los desatascos y desatrancos son de los avisos más habituales en la sierra. Desatascamos fregaderos, inodoros, duchas, bañeras, bajantes y arquetas con máquina desatascadora de espiral, y en chalets con parcela revisamos también el tramo de alcantarillado hasta la acometida, donde se acumulan grasas, toallitas y raíces de los árboles del jardín. Antes de empezar te decimos el precio, y al terminar comprobamos que el agua corre con normalidad. Si el atasco está en la red general del municipio, te lo decimos claramente para que no pagues algo que no te corresponde.",
       "Nuestra empresa colabora estrechamente con proveedores líderes en el sector para ofrecer componentes y repuestos que cumplan con los más estrictos estándares de durabilidad y ahorro de agua. Recomendamos e instalamos griferías ecológicas y sistemas de descarga de marcas reputadas como Roca, Grohe, Tres, Hansgrohe y mecanismos de alimentación y evacuación Geberit. Esto garantiza no solo un correcto comportamiento funcional, sino también una reducción directa en el consumo de agua del hogar.",
       "Asimismo, el mantenimiento e instalación de sistemas de producción de agua caliente sanitaria (ACS), como termos eléctricos con calderines vitrificados de las marcas Junkers, Ariston o Fleck, forman parte fundamental de nuestra actividad habitual. Analizamos las necesidades volumétricas de cada familia y configuramos ánodos de magnesio específicos para proteger el equipo contra la corrosión electrolítica y acumulación de sedimentos calcáreos en las resistencias de calentamiento.",
-      "Ofrecemos un servicio de atención urgente las 24 horas del día, así como planes de mantenimiento preventivo para comunidades de vecinos y locales de restauración. La limpieza periódica de arquetas y el vaciado e higienización de fosas sépticas resultan esenciales para evitar retornos indeseados de aguas fecales y proliferación de olores insalubres. La respuesta rápida de un instalador autorizado garantiza la seguridad de su hogar."
+      "Ofrecemos un servicio de atención urgente las 24 horas del día, así como planes de mantenimiento preventivo para comunidades de vecinos y locales de restauración. La limpieza periódica de arquetas resulta esencial para evitar retornos indeseados de aguas fecales y proliferación de olores insalubres. La respuesta rápida de un instalador autorizado garantiza la seguridad de su hogar."
     ],
     "tasks": [
       "Detección y reparación de fugas de agua ocultas",
-      "Desatascos con maquinaria profesional de alta presión",
+      "Desatascos y desatrancos de fregaderos, inodoros, bajantes y arquetas",
       "Cambio de grifería, cisternas y sanitarios",
       "Reparación y sustitución de tuberías (cobre, PVC, multicapa)",
       "Solución de humedades por filtraciones",
@@ -259,6 +259,14 @@ export const services: Service[] = [
       "Averías urgentes 24 horas"
     ],
     "faqs": [
+      {
+        "q": "¿Hacéis desatrancos de alcantarillado en chalets y casas de la sierra?",
+        "a": "Sí. Desatrancamos el alcantarillado de tu parcela: arquetas, colectores y el tramo hasta la acometida, que es donde suelen acumularse grasas, toallitas y raíces. Usamos máquina desatascadora de espiral y comprobamos que el agua corre antes de irnos. Te damos el precio antes de empezar."
+      },
+      {
+        "q": "¿Qué diferencia hay entre un desatasco y un desatranco?",
+        "a": "Ninguna en la práctica: son dos formas de llamar a lo mismo, eliminar la obstrucción de una tubería o desagüe para que el agua vuelva a correr. En unas zonas se dice desatasco y en otras desatranco."
+      },
       {
         "q": "¿Qué es y cómo se soluciona el efecto del golpe de ariete en las tuberías?",
         "a": "El golpe de ariete ocurre cuando se cierra un grifo o electroválvula de forma brusca, generando una onda de presión que se propaga por la tubería, produciendo un fuerte ruido metálico. Para solucionarlo e impedir que dañe las uniones, instalamos amortiguadores mecánicos de golpe de ariete o válvulas reductoras de presión ajustadas."
@@ -273,7 +281,7 @@ export const services: Service[] = [
       },
       {
         "q": "¿Cómo actuáis ante una fuga de agua urgente en una comunidad de vecinos?",
-        "a": "Al recibir el aviso, nuestro fontanero acude en menos de 20 minutos y localiza la llave de paso de sección o la general de la finca para detener el siniestro. Posteriormente, empleamos geófonos para determinar el punto de fuga en la bajante o ramal comunitario, ejecutando la reparación en el menor tiempo posible."
+        "a": "Al recibir el aviso, nuestro fontanero acude lo antes posible (te damos hora al llamar) y localiza la llave de paso de sección o la general de la finca para detener el siniestro. Posteriormente, empleamos geófonos para determinar el punto de fuga en la bajante o ramal comunitario, ejecutando la reparación en el menor tiempo posible."
       },
       {
         "q": "¿Cuáles son las ventajas de instalar un descalcificador en una vivienda unifamiliar?",
@@ -312,8 +320,8 @@ export const services: Service[] = [
         "a": "Es un pequeño depósito empotrado en el suelo del baño que conecta los desagües del lavabo, bidé y ducha, manteniendo una barrera de agua para evitar que los olores del colector salgan al exterior. Se limpia desenroscando la tapa embellecedora y retirando manualmente los residuos acumulados en su interior."
       },
       {
-        "q": "¿Hacéis desatascos urgentes con camión cuba en urbanizaciones residenciales?",
-        "a": "Sí, disponemos de camiones cuba y furgones con equipos de hidropresión capaces de succionar lodos pesados y proyectar agua a más de 200 bares de presión. Esto desintegra tapones complejos en acometidas generales, alcantarillados de comunidades y arquetas obstruidas por raíces o sedimentos endurecidos."
+        "q": "¿Hacéis desatascos urgentes en chalets y urbanizaciones?",
+        "a": "Sí. Desatascamos fregaderos, inodoros, duchas, bajantes y arquetas de la parcela con máquina desatascadora, y comprobamos que el desagüe queda funcionando antes de irnos. Si el atasco está en la red general del municipio, te lo decimos con claridad para que no pagues por algo que no te corresponde."
       },
       {
         "q": "¿Qué garantía tienen las reparaciones de fontanería urgente según la normativa de la Comunidad de Madrid?",
@@ -572,7 +580,7 @@ export const services: Service[] = [
       },
       {
         "q": "¿Cuánto tiempo tarda un cerrajero de urgencia en llegar a mi vivienda en la Sierra de Madrid?",
-        "a": "Gracias a que contamos con cerrajeros distribuidos de forma permanente en varios municipios de la zona norte, garantizamos tiempos medios de respuesta de 15 a 25 minutos. Estamos operativos para aperturas y urgencias mecánicas las 24 horas del día, todos los días del año."
+        "a": "Gracias a que contamos con cerrajeros distribuidos de forma permanente en varios municipios de la zona norte, al llamar te damos una hora de llegada real y te avisamos si surge un retraso. Estamos operativos para aperturas y urgencias mecánicas las 24 horas del día, todos los días del año."
       },
       {
         "q": "¿Qué es el sistema de doble embrague en un bombín y por qué es altamente recomendable?",
@@ -602,6 +610,7 @@ export const services: Service[] = [
       "El registro o cajón de la persiana constituye uno de los mayores puntos críticos de pérdida térmica (puente térmico) si carece de un sellado estanco. Para mitigar esta transferencia de temperatura no deseada, realizamos el reacondicionamiento técnico de los cajones mediante la instalación de planchas de aislamiento reflexivo flexible o paneles de poliestireno extruido (XPS). De este modo, evitamos filtraciones de aire frío y corrientes de aire en las habitaciones de la vivienda.",
       "La motorización de persianas antiguas aporta considerables ventajas en términos de ergonomía y conservación del sistema. La instalación de motores tubulares introducidos en el interior del tubo de enrollamiento elimina las fuerzas de tracción bruscas y asimétricas que se aplican manualmente con la cinta. Los motores modernos disponen de reguladores mecánicos o electrónicos de fin de carrera que detienen el movimiento de forma precisa para proteger las lamas de compresiones excesivas.",
       "Utilizamos componentes mecánicos y automatismos de marcas líderes en el sector, como Somfy, Cherubini, Came, Nice, Becker y lamas de alta resistencia a la intemperie de extrusión nacional. Estos componentes garantizan un funcionamiento silencioso, menor consumo eléctrico y una compatibilidad total con instalaciones domóticas inalámbricas (sistemas de control por voz o mediante programadores de horario inteligente).",
+      "También reparamos y cambiamos mosquiteras: enrollables, plisadas, correderas y fijas. En la sierra son imprescindibles de mayo a octubre, y casi siempre se pueden arreglar sin cambiarlas enteras: sustituimos la malla rota, el muelle de las enrollables, las guías o los cepillos. Si el marco está doblado o el modelo ya no tiene repuestos, te la hacemos nueva a medida para la ventana o la puerta.",
       "Para los comercios, reparamos y motorizamos persianas de local y cierres metálicos enrollables de gran peso. Realizamos el equilibrado dinámico del conjunto mediante la sustitución de muelles helicoidales fatigados y poleas con rodamientos de bolas desgastados. De esta forma, garantizamos que el motor central no trabaje sobrecargado, previniendo averías eléctricas imprevistas en los momentos de apertura o cierre del negocio comercial."
     ],
     "tasks": [
@@ -612,9 +621,18 @@ export const services: Service[] = [
       "Instalación de persianas nuevas completas",
       "Motorización de persianas antiguas",
       "Cambio de recogedores, poleas y topes",
+      "Reparación y cambio de mosquiteras a medida",
       "Mantenimiento de cierres metálicos de comercios"
     ],
     "faqs": [
+      {
+        "q": "¿Arregláis mosquiteras o hay que cambiarlas enteras?",
+        "a": "Casi siempre se pueden arreglar: cambiamos la malla, el muelle de las enrollables, las guías o los cepillos. Solo recomendamos cambiarla entera si el marco está doblado o el modelo ya no tiene repuestos, y en ese caso la hacemos a medida. Te damos el precio antes de hacer nada."
+      },
+      {
+        "q": "¿Qué tipo de mosquitera es mejor para una ventana o una puerta de terraza?",
+        "a": "Para ventanas, la enrollable es la más práctica porque se recoge cuando no la usas. Para puertas de terraza o salidas al jardín, la plisada o la corredera, que dejan pasar sin agacharse y aguantan mejor el uso diario. En la visita te enseñamos las opciones y el precio de cada una."
+      },
       {
         "q": "¿Por qué mi persiana se sube torcida o se atasca al intentar enrollarla en el tambor?",
         "a": "Suele deberse a la rotura de uno de los tirantes o flejes que sujetan el paño de lamas al eje metálico, a un desalineamiento lateral de las lamas que chocan con las guías, o al desgaste de las poleas del tambor. Al subir, el peso se reparte de forma desigual inclinando y bloqueando la persiana."

@@ -7,6 +7,8 @@ import Testimonios, { Review } from '@/components/Testimonios';
 
 const PHONE_NUMBER = "919 93 09 63";
 const PHONE_RAW = "919930963";
+// Sin minutos concretos: no prometemos un tiempo de llegada que no controlamos
+const LLEGADA = "Te damos hora de llegada al llamar";
 
 // Generate all 165 URLs (11 services * 15 locations) at build time dynamically (SSG)
 export function generateStaticParams() {
@@ -26,8 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service || !locationData) return { title: 'Página no encontrada' };
 
   const location = locationData.name;
-  const arrivalTime = locationData.timeToArrive;
-  
+  // Título: máximo 60 caracteres para que Google no lo corte. Se elige la primera opción que cabe.
+  // Va con "absolute" para que el layout no le añada " | Reparaciones Manzanares" (26 caracteres más).
+  const fit = (...options: string[]) => options.find(t => t.length <= 60) ?? options[options.length - 1];
+
   // Custom high-CTR titles and descriptions by service category
   const isReforma = service.id.startsWith('reformas');
   const isCerrajeria = service.id === 'cerrajeria';
@@ -35,34 +39,140 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const isManitas = service.id === 'manitas';
   const isTejados = service.id === 'tejados';
 
-  let title = `${service.title} en ${location} | En ${arrivalTime} · ${PHONE_NUMBER}`;
-  let description = `¿Avería en ${location}? Llegamos en ${arrivalTime}. Tarifas transparentes, sin intermediarios ni costes ocultos. Llama ahora: ${PHONE_NUMBER}.`;
+  let title = fit(`${service.title} en ${location} | Presupuesto Cerrado`, `${service.title} en ${location}`);
+  let description = `¿Avería en ${location}? ${LLEGADA}. Tarifas claras, sin intermediarios ni costes ocultos. Llama ahora: ${PHONE_NUMBER}.`;
 
   if (isCerrajeria) {
-    title = `Cerrajero Urgente en ${location} 24h | Apertura Sin Romper · En ${arrivalTime}`;
-    description = `¿Llaves dentro o cerradura rota en ${location}? Llegamos en ${arrivalTime}. Apertura de puertas sin daños, cambio de bombines y cerraduras 24h. Llama ya: ${PHONE_NUMBER}.`;
+    title = fit(`Cerrajero Urgente en ${location} 24h | Apertura Sin Romper`, `Cerrajero 24h en ${location} | Apertura Sin Romper`, `Cerrajero Urgente 24h en ${location}`);
+    description = `¿Llaves dentro o cerradura rota en ${location}? Apertura de puertas sin daños, cambio de bombines y cerraduras 24h. ${LLEGADA}: ${PHONE_NUMBER}.`;
   } else if (isFontaneria) {
-    title = `Fontanero Urgente en ${location} 24h | Desatascos y Fugas · En ${arrivalTime}`;
-    description = `¿Fuga de agua o tubería atascada en ${location}? Llegamos en ${arrivalTime}. Desatascos, fontanería general y termos 24 horas sin intermediarios: ${PHONE_NUMBER}.`;
+    title = fit(`Fontanero Urgente en ${location} 24h | Desatascos y Fugas`, `Fontanero 24h en ${location} | Desatascos y Fugas`, `Fontanero y Desatascos 24h en ${location}`);
+    description = `¿Fuga de agua o desagüe atascado en ${location}? Desatascos y desatrancos con máquina, fugas y termos 24h. ${LLEGADA}: ${PHONE_NUMBER}.`;
+  } else if (service.id === 'electricidad') {
+    title = fit(`Electricista Urgente en ${location} | Averías y Cuadros`, `Electricista Urgente en ${location}`);
+  } else if (service.id === 'persianas') {
+    title = fit(`Reparación de Persianas en ${location} | Mosquiteras`, `Reparación de Persianas en ${location}`);
+    description = `Reparación de persianas y mosquiteras en ${location}: cintas rotas, lamas, ejes y motores. Precio cerrado antes de empezar y sin intermediarios: ${PHONE_NUMBER}.`;
   } else if (isManitas) {
-    title = `Manitas a Domicilio en ${location} | Reparaciones del Hogar Rápidas`;
+    title = fit(`Manitas a Domicilio en ${location} | Arreglos Rápidos`, `Manitas a Domicilio en ${location}`);
     description = `Manitas profesional en ${location}. Arreglos rápidos del hogar: colgar lámparas, montaje de muebles, persianas y pequeños arreglos. Llama al ${PHONE_NUMBER}.`;
   } else if (isTejados) {
-    title = `Reparación de Tejados en ${location} | Goteras y Panel Sándwich`;
+    title = fit(`Reparación de Tejados en ${location} | Goteras y Panel Sándwich`, `Reparación de Tejados en ${location} | Goteras`, `Reparación de Tejados en ${location}`);
     description = `¿Goteras o tejas rotas en ${location}? Reparamos tejados y hacemos el cambio integral con panel sándwich imitación teja. Visita y presupuesto gratis: ${PHONE_NUMBER}.`;
+  } else if (service.id === 'radon') {
+    title = fit(`Medición de Gas Radón en ${location} | Test y Mitigación`, `Medición de Gas Radón en ${location}`);
+    description = `Medición de gas radón en ${location} con detectores homologados y, si los niveles salen altos, soluciones para reducirlo. Presupuesto sin compromiso: ${PHONE_NUMBER}.`;
+  } else if (service.id === 'cerramientos') {
+    title = fit(`Ventanas y Cerramientos en ${location} | Aluminio y PVC`, `Ventanas de Aluminio y PVC en ${location}`);
+    description = `Ventanas, puertas y cerramientos de aluminio y PVC en ${location}. Visita de medición y presupuesto cerrado sin compromiso. Llama al ${PHONE_NUMBER}.`;
+  } else if (service.id === 'toldos') {
+    title = fit(`Toldos en ${location} | Instalación y Reparación`, `Toldos en ${location}`);
+    description = `Instalación y reparación de toldos y pérgolas en ${location}: lonas, brazos y motores. Visita y presupuesto cerrado sin compromiso: ${PHONE_NUMBER}.`;
   } else if (isReforma) {
-    title = `${service.title} en ${location} | Presupuesto Gratis 2026`;
+    title = fit(`${service.title} en ${location} | Presupuesto Gratis`, `${service.title} en ${location}`);
     description = `¿Planeas una ${service.name.toLowerCase()} en ${location}? Presupuesto cerrado y gratuito, sin sorpresas. Coordinamos todos los gremios con un único interlocutor. Llama al ${PHONE_NUMBER}.`;
   }
 
+  // Ajustes puntuales por página según Search Console
+  const pageOverrides: Record<string, { title: string; description: string }> = {
+    'electricista-collado-villalba': {
+      title: 'Electricistas en Collado Villalba | Averías y Cuadros',
+      description: `¿Avería eléctrica en Collado Villalba? Cuadros, cortocircuitos y boletines con tarifas claras. ${LLEGADA}: ${PHONE_NUMBER}.`
+    },
+    'persianista-miraflores-de-la-sierra': {
+      title: 'Persianas y Mosquiteras en Miraflores de la Sierra',
+      description: `Reparación de persianas y mosquiteras en Miraflores de la Sierra: cintas rotas, lamas caídas, motores y mallas. Precio cerrado sin intermediarios: ${PHONE_NUMBER}.`
+    },
+    'fontanero-soto-del-real': {
+      title: 'Desatascos y Fontanero en Soto del Real | Urgente 24h',
+      description: `Desatascos y desatrancos en Soto del Real: fregaderos, inodoros, bajantes y arquetas, con máquina. Fugas y fontanería urgente 24h. ${LLEGADA}: ${PHONE_NUMBER}.`
+    },
+    'fontanero-cercedilla': {
+      title: 'Desatascos y Desatrancos en Cercedilla | Fontanero 24h',
+      description: `¿Desagüe, inodoro o arqueta atascados en Cercedilla? Desatrancos con máquina, fugas y fontanería urgente 24h. ${LLEGADA}: ${PHONE_NUMBER}.`
+    },
+    'fontanero-colmenar-viejo': {
+      title: 'Desatascos Urgentes 24h en Colmenar Viejo | Fontanero',
+      description: `Desatascos urgentes 24h en Colmenar Viejo: fregaderos, inodoros, bajantes y arquetas, con máquina. También fugas y termos. ${LLEGADA}: ${PHONE_NUMBER}.`
+    },
+    'cerramientos-pvc-collado-villalba': {
+      title: 'Ventanas de Aluminio en Collado Villalba | Cerramientos',
+      description: `Ventanas, puertas y cerramientos de aluminio en Collado Villalba, con rotura de puente térmico. Medición y presupuesto cerrado sin compromiso: ${PHONE_NUMBER}.`
+    },
+    'cerramientos-pvc-colmenar-viejo': {
+      title: 'Ventanas de Aluminio en Colmenar Viejo | Cerramientos',
+      description: `Ventanas, puertas y cerramientos de aluminio en Colmenar Viejo, con rotura de puente térmico. Medición y presupuesto cerrado sin compromiso: ${PHONE_NUMBER}.`
+    },
+    'cerramientos-pvc-guadarrama': {
+      title: 'Ventanas de Aluminio en Guadarrama | Cerramientos',
+      description: `Ventanas, puertas y cerramientos de aluminio en Guadarrama, con rotura de puente térmico. Medición y presupuesto cerrado sin compromiso: ${PHONE_NUMBER}.`
+    }
+  };
+  const override = pageOverrides[resolvedParams.slug];
+  if (override) {
+    title = override.title;
+    description = override.description;
+  }
+
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: `https://www.reparacionesmanzanares.es/${resolvedParams.slug}`
     }
   };
 }
+
+// Servicios que se venden con visita y presupuesto, no como urgencia 24h
+const PROJECT_SERVICES = ['radon', 'cerramientos'];
+
+// Contenido extra para páginas concretas (según Search Console)
+type PageExtra = { h1?: string; heading: string; paragraphs: string[]; faqs: { q: string; a: string }[] };
+
+const aluminioExtra = (loc: string): PageExtra => ({
+  h1: `Ventanas y Cerramientos de Aluminio`,
+  heading: `Ventanas de aluminio en ${loc}`,
+  paragraphs: [
+    `En ${loc} instalamos ventanas, puertas balconeras y cerramientos de terraza de aluminio con rotura de puente térmico (RPT). Es la opción más pedida en la sierra: aísla del frío casi como el PVC, aguanta mejor el sol y el paso de los años, y admite perfiles más finos y más colores.`,
+    `Medimos en tu casa, te explicamos las opciones (corredera, abatible, oscilobatiente, con o sin persiana) y te damos un presupuesto cerrado por escrito antes de empezar. También cambiamos solo la puerta de entrada o cerramos una terraza o un porche de aluminio y cristal.`
+  ],
+  faqs: [
+    {
+      q: `¿Merece la pena cambiar a ventanas de aluminio con rotura de puente térmico en ${loc}?`,
+      a: `Sí, sobre todo si tus ventanas son de aluminio antiguo sin rotura de puente térmico o tienen vidrio simple. Con aluminio RPT y doble vidrio notarás menos frío junto a la ventana, menos condensación en invierno y menos gasto de calefacción.`
+    },
+    {
+      q: `¿Hacéis cerramientos de terraza y puertas de aluminio en ${loc}?`,
+      a: `Sí. Además de ventanas, cerramos terrazas y porches con aluminio y cristal y cambiamos puertas de entrada y balconeras. Te visitamos, medimos y te damos presupuesto cerrado sin compromiso.`
+    }
+  ]
+});
+
+const desatascosExtra = (loc: string, palabra: string): PageExtra => ({
+  heading: `${palabra} en ${loc}`,
+  paragraphs: [
+    `Si en ${loc} se te ha atascado el fregadero, el inodoro, la ducha, una bajante o la arqueta del jardín, te lo desatascamos con máquina desatascadora y dejamos el desagüe funcionando y comprobado antes de irnos. En chalets con parcela el problema suele estar en las arquetas, por grasas o por raíces que se cuelan en la tubería.`,
+    `Antes de empezar te decimos el precio. Y si el atasco está fuera de tu parcela, en la red general del municipio, te lo decimos claro para que avises al ayuntamiento o al Canal y no pagues por algo que no te toca.`
+  ],
+  faqs: [
+    {
+      q: `¿Desatascáis arquetas y desagües de chalets en ${loc}?`,
+      a: `Sí. Desatascamos arquetas, bajantes, inodoros, fregaderos y duchas con máquina desatascadora. En urbanizaciones con mucho arbolado es habitual que las raíces se metan en la tubería de la arqueta; lo detectamos y te explicamos cómo evitar que vuelva a pasar.`
+    },
+    {
+      q: `¿Cómo sé si el atasco es mío o de la red general en ${loc}?`,
+      a: `Si se atasca un solo desagüe, el problema está en tu casa. Si se atascan varios a la vez o rebosa la arqueta del jardín, puede estar en la acometida o en la red general. Lo comprobamos en la visita y, si es de la red municipal, te lo decimos para que no pagues una reparación que no te corresponde.`
+    }
+  ]
+});
+
+const pageExtras: Record<string, PageExtra> = {
+  'fontanero-soto-del-real': desatascosExtra('Soto del Real', 'Desatascos'),
+  'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
+  'cerramientos-pvc-collado-villalba': aluminioExtra('Collado Villalba'),
+  'cerramientos-pvc-colmenar-viejo': aluminioExtra('Colmenar Viejo'),
+  'cerramientos-pvc-guadarrama': aluminioExtra('Guadarrama')
+};
 
 // Reverse search to decode the slug
 function decodeSlug(slug: string) {
@@ -135,7 +245,7 @@ function TrustSignals({ isReforma }: { isReforma: boolean }) {
     { icon: "👷", text: "Técnicos certificados" },
     { icon: "📋", text: "Presupuesto cerrado" },
     { icon: "📝", text: "Garantía de 6 meses" },
-    { icon: "⏱️", text: "Llegada en 30 min" },
+    { icon: "⏱️", text: "Hora de llegada al llamar" },
     { icon: "💳", text: "Pago con tarjeta" }
   ];
   
@@ -289,6 +399,11 @@ function ServicePriceTable({ serviceName }: { serviceName: string }) {
       { service: "Encimera de Silestone o Granito nacional", price: "Desde 1.200€", time: "3 días" },
       { service: "Enchufes y adecuación eléctrica según REBT", price: "Desde 450€", time: "2 días" }
     ],
+    "cerramientos": [
+      { service: "Ventana de aluminio con rotura de puente térmico", price: "Según medidas", time: "3-5 semanas fabricación" },
+      { service: "Puerta balconera o de entrada de aluminio", price: "Según medidas", time: "3-5 semanas fabricación" },
+      { service: "Cerramiento de terraza o porche", price: "Bajo presupuesto", time: "1-3 días de montaje" }
+    ],
     "tejados": [
       { service: "Revisión de tejado y diagnóstico de goteras", price: "Gratis con presupuesto", time: "1 visita" },
       { service: "Reparación de gotera puntual / tejas rotas", price: "Desde 150€", time: "1 día" },
@@ -373,6 +488,8 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
   const slug = resolvedParams.slug;
   const isTejados = service.id === 'tejados';
   const isReforma = service.id.startsWith('reformas') || isTejados;
+  const pageExtra = pageExtras[slug];
+  const isProyecto = PROJECT_SERVICES.includes(service.id);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -451,6 +568,15 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
       q: `¿Qué garantía tienen los trabajos de reformas de ${service.name.toLowerCase()} en ${location}?`,
       a: `Todas nuestras reformas en ${location} están totalmente garantizadas. Ofrecemos 3 años de garantía en todas las instalaciones y elementos mecánicos (según ley), y 1 año para acabados y remates de pintura o carpintería.`
     }
+  ] : isProyecto ? [
+    {
+      q: `¿Hacéis visita y presupuesto de ${service.name.toLowerCase()} en ${location} sin compromiso?`,
+      a: `Sí. Vamos a verlo a tu casa en ${location}, te explicamos las opciones y te damos un presupuesto cerrado por escrito antes de empezar, sin compromiso.`
+    },
+    {
+      q: `¿Trabajáis en todas las urbanizaciones y barrios de ${location}?`,
+      a: `Sí. Trabajamos en todo el casco urbano de ${location} y en las urbanizaciones como ${locationData.neighborhoods}.`
+    }
   ] : [
     {
       q: `¿Atendéis urgencias de ${service.name.toLowerCase()} en ${location} las 24 horas?`,
@@ -458,7 +584,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
     },
     {
       q: `¿Cuánto tardáis en llegar para solucionar una avería en ${location}?`,
-      a: `Nuestro tiempo de llegada promedio en ${location} es de unos ${locationData.timeToArrive}. Al circular por las carreteras principales ${locationData.localReferences}, nos desplazamos con extrema rapidez.`
+      a: `Depende de la hora y de dónde esté en ese momento el técnico más cercano. Al llamar te damos una hora de llegada real y, si surge cualquier retraso, te avisamos. Nos movemos a diario ${locationData.localReferences}.`
     },
     {
       q: `¿Os desplazáis a todas las urbanizaciones y barrios de ${location}?`,
@@ -470,7 +596,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
     }
   ];
 
-  const allFAQs = [...service.faqs, ...localFAQs];
+  const allFAQs = [...(pageExtra?.faqs ?? []), ...service.faqs, ...localFAQs];
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -576,14 +702,16 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
       <section style={{ backgroundColor: 'var(--color-primary)', color: 'white', padding: '5rem 0' }}>
         <div className="container" style={{ textAlign: 'center' }}>
           <h1 style={{ color: 'white', fontSize: '3rem', marginBottom: '1rem', lineHeight: 1.15 }}>
-             {service.emoji} {service.title} en <span style={{ color: 'var(--color-accent)' }}>{location}</span>
+             {service.emoji} {pageExtra?.h1 ?? service.title} en <span style={{ color: 'var(--color-accent)' }}>{location}</span>
           </h1>
           <p style={{ fontSize: '1.2rem', color: '#CBD5E1', maxWidth: '850px', margin: '0 auto', lineHeight: 1.6 }}>
             {isTejados
               ? `Reparación de goteras, sustitución de tejas y cambio integral de tejado con panel sándwich imitación teja en ${location}. Subimos a revisar tu cubierta y te damos presupuesto cerrado sin compromiso.`
               : isReforma 
               ? `Estudio de reformas, diseño de interiores y obras a medida en ${location}. Te ofrecemos asesoramiento técnico profesional, proyectos de medición gratuitos y presupuesto cerrado por contrato.`
-              : `Servicio técnico urgente las 24h. Solucionamos averías en ${location} (con desplazamientos rápidos por ${locationData.localReferences}) con operarios autorizados y asistencia en unos ${locationData.timeToArrive}.`
+              : isProyecto
+              ? `Te visitamos en ${location}, valoramos el trabajo y te damos un presupuesto cerrado por escrito, sin compromiso. Un único interlocutor de principio a fin.`
+              : `Servicio técnico urgente las 24h. Solucionamos averías en ${location} (con desplazamientos rápidos por ${locationData.localReferences}) con operarios autorizados. Al llamar te damos una hora de llegada real.`
             }
           </p>
           <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -631,6 +759,15 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
                 <p style={{ marginBottom: '2rem', fontStyle: 'italic', paddingLeft: '1rem', borderLeft: '3px solid var(--color-accent)', color: 'var(--color-text-muted)' }}>
                   {locationData.uniqueContent}
                 </p>
+
+                {pageExtra && (
+                  <div style={{ marginBottom: '2rem' }}>
+                    <h3 style={{ fontSize: '1.6rem', marginBottom: '1rem', color: 'var(--color-primary)' }}>{pageExtra.heading}</h3>
+                    {pageExtra.paragraphs.map((p, i) => (
+                      <p key={`extra-${i}`} style={{ marginBottom: '1.25rem' }}>{p}</p>
+                    ))}
+                  </div>
+                )}
 
                 {/* TRUST SIGNALS BLOCK */}
                 <TrustSignals isReforma={isReforma} />
