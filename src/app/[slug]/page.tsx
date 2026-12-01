@@ -106,6 +106,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     'cerramientos-pvc-guadarrama': {
       title: 'Ventanas de Aluminio en Guadarrama | Cerramientos',
       description: `Ventanas, puertas y cerramientos de aluminio en Guadarrama, con rotura de puente térmico. Medición y presupuesto cerrado sin compromiso: ${PHONE_NUMBER}.`
+    },
+    // Búsquedas con más volumen de la zona (Ubersuggest, 01/12/2026)
+    'pintor-collado-villalba': {
+      title: 'Pintores en Collado Villalba | Pisos, Chalets y Fachadas',
+      description: `Pintores en Collado Villalba: pisos, chalets, fachadas y comunidades. Visita y presupuesto cerrado gratis, protegemos muebles y suelos. Llama al ${PHONE_NUMBER}.`
+    },
+    'reformas-integrales-collado-villalba': {
+      title: 'Reformas en Collado Villalba | Baños, Cocinas e Integrales',
+      description: `Reformas en Collado Villalba: baños, cocinas, pisos y chalets completos. Visita y presupuesto cerrado por escrito gratis, un solo interlocutor. Llama al ${PHONE_NUMBER}.`
+    },
+    'reformas-integrales-colmenar-viejo': {
+      title: 'Reformas en Colmenar Viejo | Baños, Cocinas e Integrales',
+      description: `Reformas en Colmenar Viejo: baños, cocinas, pisos y chalets completos. Visita y presupuesto cerrado por escrito gratis, un solo interlocutor. Llama al ${PHONE_NUMBER}.`
+    },
+    'reformas-integrales-guadarrama': {
+      title: 'Reformas en Guadarrama | Baños, Cocinas e Integrales',
+      description: `Reformas en Guadarrama: baños, cocinas, chalets y segundas residencias. Visita y presupuesto cerrado por escrito gratis, un solo interlocutor. Llama al ${PHONE_NUMBER}.`
     }
   };
   const override = pageOverrides[resolvedParams.slug];
@@ -124,7 +141,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 // Servicios que se venden con visita y presupuesto, no como urgencia 24h
-const PROJECT_SERVICES = ['radon', 'cerramientos'];
+const PROJECT_SERVICES = ['radon', 'cerramientos', 'pintura'];
 
 // Contenido extra para páginas concretas (según Search Console)
 type PageExtra = { h1?: string; heading: string; paragraphs: string[]; faqs: { q: string; a: string }[] };
@@ -166,7 +183,79 @@ const desatascosExtra = (loc: string, palabra: string): PageExtra => ({
   ]
 });
 
+// Páginas de reformas con más búsquedas: texto propio, precios orientativos y preguntas locales.
+// Precios orientativos estimados el 01/12/2026, pendientes de confirmar con Nacho (Rodrimar).
+const reformasExtra = (loc: string, intro: string, local: string, faqLocal: { q: string; a: string }): PageExtra => ({
+  h1: `Reformas`,
+  heading: `Reformas en ${loc}: qué hacemos y cuánto cuesta`,
+  paragraphs: [
+    intro,
+    local,
+    `Precios orientativos en ${loc} (sin IVA, según materiales y estado de la vivienda): reforma de baño completa de 5.000 a 9.000 €; cambio de bañera por plato de ducha desde 1.200 €; reforma de cocina de 7.000 a 20.000 €; pintura de un piso de 80 m² de 1.200 a 2.000 €; reforma integral de piso de 400 a 700 € por m². Te damos el precio exacto, cerrado y por escrito, después de la visita.`,
+    `Tú hablas siempre con una sola persona, de la visita a la entrega de llaves. Coordinamos albañil, fontanero, electricista y pintor, nos ocupamos del contenedor y de la Declaración Responsable en el Ayuntamiento de ${loc}, y te damos fecha de inicio y de fin antes de empezar.`
+  ],
+  faqs: [
+    {
+      q: `¿Cuánto cuesta reformar un baño en ${loc}?`,
+      a: `Una reforma de baño completa (quitar alicatado, plato de ducha, sanitarios, mueble, grifería, fontanería nueva y alicatado) suele costar entre 5.000 y 9.000 € sin IVA, según el tamaño y los materiales. Si solo quieres cambiar la bañera por un plato de ducha, desde unos 1.200 €. Te damos el precio cerrado tras la visita.`
+    },
+    {
+      q: `¿Necesito permiso del ayuntamiento para una reforma en ${loc}?`,
+      a: `Para reformar un baño, una cocina o el interior de un piso sin tocar estructura ni fachada basta, normalmente, con una Declaración Responsable de obra menor en el Ayuntamiento de ${loc}. Si la obra toca muros de carga, fachada o cubierta hace falta proyecto técnico. Te decimos cuál te toca y lo tramitamos nosotros.`
+    },
+    faqLocal
+  ]
+});
+
+const pintoresExtra = (loc: string): PageExtra => ({
+  h1: `Pintores`,
+  heading: `Pintores en ${loc}: pisos, chalets y fachadas`,
+  paragraphs: [
+    `Pintamos pisos, chalets, locales y comunidades de vecinos en ${loc}: paredes y techos, quitar gotelé y alisar, puertas y radiadores, garajes y fachadas. Antes de pintar tapamos grietas y agujeros, tratamos las manchas de humedad y protegemos muebles y suelos con plástico y cinta. Al terminar, lo dejamos todo recogido y limpio.`,
+    `En ${loc} pintamos a menudo pisos de Los Belgas, Parque de la Coruña o el centro antes de alquilarlos o de entrar a vivir, y chalets de Fontenebro, Cantos Altos o Las Suertes, donde las fachadas sufren con el hielo y el sol de la sierra. Para fuera usamos pintura transpirable y antihumedad, que aguanta mejor los inviernos.`,
+    `Precios orientativos (sin IVA): pintar un piso de 80 m² con techos, de 1.200 a 2.000 €; una habitación, desde 250 €; quitar gotelé y alisar, de 8 a 14 € por m²; fachada de chalet, según altura y estado, desde 15 € por m². Te damos el precio cerrado tras la visita, que es gratis.`
+  ],
+  faqs: [
+    {
+      q: `¿Cuánto cuesta pintar un piso en ${loc}?`,
+      a: `Un piso de 80 m² con paredes y techos en blanco o un color claro suele salir entre 1.200 y 2.000 € sin IVA. Sube si hay que quitar gotelé, tapar muchas grietas o pintar con colores oscuros. Lo vemos en tu casa y te damos el precio cerrado.`
+    },
+    {
+      q: `¿Quitáis el gotelé en ${loc}?`,
+      a: `Sí. Quitamos el gotelé o lo tapamos con una capa de pasta, lijamos para dejar la pared lisa y después pintamos. En un piso completo se suele hacer en 4 o 5 días.`
+    }
+  ]
+});
+
 const pageExtras: Record<string, PageExtra> = {
+  'pintor-collado-villalba': pintoresExtra('Collado Villalba'),
+  'reformas-integrales-collado-villalba': reformasExtra(
+    'Collado Villalba',
+    `En Collado Villalba hacemos reformas de todos los tamaños: desde cambiar la bañera por un plato de ducha o renovar una cocina, hasta la reforma completa de un piso o de un chalet. Te visitamos sin coste, medimos y te damos un presupuesto cerrado y por escrito, con lo que incluye y lo que no.`,
+    `Muchos pisos de Los Belgas, Parque de la Coruña o Villalba Pueblo tienen 40 o 50 años: tuberías antiguas, instalación eléctrica sin actualizar y baños con bañera. En esos casos conviene cambiar fontanería y electricidad a la vez que el baño o la cocina, porque luego sale mucho más caro. En los chalets de Fontenebro, Cantos Altos o Las Suertes son habituales la reforma de cocinas abiertas al salón y el aislamiento.`,
+    {
+      q: `¿Hacéis reformas pequeñas en Collado Villalba o solo obras grandes?`,
+      a: `Hacemos las dos. Desde cambiar un plato de ducha, alicatar una cocina o pintar un piso, hasta reformas integrales de pisos y chalets. Para una obra pequeña la visita y el presupuesto también son gratis.`
+    }
+  ),
+  'reformas-integrales-colmenar-viejo': reformasExtra(
+    'Colmenar Viejo',
+    `En Colmenar Viejo hacemos reformas de baño, de cocina y reformas completas de pisos y chalets, además de trabajos más pequeños como alicatar, cambiar suelos o pintar. Te visitamos sin coste, medimos y te damos un presupuesto cerrado y por escrito.`,
+    `En los pisos de La Estación, Los Arcos o el centro lo más habitual es reformar baño y cocina, y aprovechar para cambiar tuberías y cuadro eléctrico. En las zonas nuevas como Adelfillas o El Mirador se piden sobre todo cambios de suelo, cocinas abiertas y mejoras de aislamiento. En las casas antiguas del casco histórico revisamos antes humedades y cubierta, que es lo que más sorpresas da.`,
+    {
+      q: `¿Cuánto cuesta reformar una cocina en Colmenar Viejo?`,
+      a: `Una cocina completa de unos 10 m², con muebles de gama media, encimera, alicatado, fontanería y electricidad nuevas, suele costar entre 9.000 y 14.000 € sin IVA, sin electrodomésticos. Con gama alta o cambios de distribución puede llegar a 20.000 €.`
+    }
+  ),
+  'reformas-integrales-guadarrama': reformasExtra(
+    'Guadarrama',
+    `En Guadarrama hacemos reformas de baño y cocina, reformas completas de chalets y segundas residencias, y trabajos más pequeños como alicatar, cambiar suelos o pintar. Te visitamos sin coste y te damos un presupuesto cerrado y por escrito.`,
+    `Muchas casas de Guadarrama se construyeron como segunda residencia y ahora se usan todo el año. Lo que más se pide al reformarlas es aislar del frío (fachadas, ventanas y techos), cambiar la calefacción y poner al día baños y cocinas. También revisamos humedades y tejado antes de empezar, porque con la nieve y el hielo de la sierra son lo primero que falla.`,
+    {
+      q: `¿Podéis reformar una segunda residencia en Guadarrama mientras no estoy?`,
+      a: `Sí. Es muy habitual. Nos dejas las llaves, te mandamos fotos del avance por WhatsApp y solo te pedimos que vengas a decidir los acabados y a la entrega. El precio y las fechas quedan cerrados por escrito antes de empezar.`
+    }
+  ),
   'fontanero-soto-del-real': desatascosExtra('Soto del Real', 'Desatascos'),
   'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
   'cerramientos-pvc-collado-villalba': aluminioExtra('Collado Villalba'),
