@@ -273,8 +273,8 @@ export default function RootLayout({
             height: '80px'
           }}>
             <a href="/" style={{ textDecoration: 'none' }}>
-              <div style={{ fontWeight: 800, fontSize: '1.5rem', color: 'var(--color-primary)' }}>
-                Reparaciones<span style={{ color: 'var(--color-accent)' }}>Manzanares</span>
+              <div className="site-logo" style={{ fontWeight: 800, fontSize: '1.5rem', color: 'var(--color-primary)' }}>
+                Reparaciones<span className="site-logo-accent" style={{ color: 'var(--color-accent)' }}>Manzanares</span>
               </div>
             </a>
             
@@ -293,7 +293,7 @@ export default function RootLayout({
               <a href={`tel:${PHONE_RAW}`} 
                  data-track-event="call"
                  data-track-service="navbar"
-                 className="btn btn-accent" style={{ padding: '0.6rem 1.2rem', fontSize: '1rem' }}>
+                 className="btn btn-accent header-call" style={{ padding: '0.6rem 1.2rem', fontSize: '1rem', whiteSpace: 'nowrap' }}>
                 📞 Llamar 24h
               </a>
               
@@ -366,6 +366,16 @@ export default function RootLayout({
               #mobile-menu-checkbox:checked ~ .container .hamburger-btn span:nth-child(3) {
                 transform: translateY(-7.5px) rotate(-45deg);
               }
+            }
+            /* Móvil: el logo pasa a dos líneas para que el botón de llamar no se salga de la pantalla */
+            @media (max-width: 520px) {
+              .site-logo { font-size: 1.2rem !important; line-height: 1.1; }
+              .site-logo-accent { display: block; }
+              .header-call { padding: 0.55rem 0.9rem !important; font-size: 0.95rem !important; }
+            }
+            @media (max-width: 380px) {
+              .site-logo { font-size: 1.05rem !important; }
+              .header-call { padding: 0.5rem 0.7rem !important; font-size: 0.85rem !important; }
             }
           `}} />
         </nav>
