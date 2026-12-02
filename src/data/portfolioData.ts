@@ -12,15 +12,37 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: "tejado-panel-sandwich",
-    img: "/trabajos/tejados/tejado-panel-sandwich-retirada-teja-antigua.jpg",
-    title: "Cambio Integral de Tejado con Panel Sándwich",
+    id: "tejado-teja-arabe-chalet",
+    img: "/trabajos/tejados/tejado-chalet-terminado.webp",
+    title: "Reparación de Tejado de Teja Árabe",
     place: "Sierra de Madrid",
-    desc: "Retirada de la teja antigua y nueva cubierta de panel sándwich imitación teja con remates de cumbrera y chimenea.",
-    alt: "Cambio integral de tejado con panel sándwich imitación teja en chalet de la Sierra de Madrid",
-    titleAttr: "Renovación de tejado con panel sándwich en chalet",
-    width: 1200,
-    height: 675
+    desc: "Retirada de la teja dañada, nueva base y recolocación de teja árabe en chalet con arcos.",
+    alt: "Chalet con el tejado de teja árabe reparado y terminado en la Sierra de Madrid",
+    titleAttr: "Reparación de tejado de teja árabe en chalet",
+    width: 901,
+    height: 1200
+  },
+  {
+    id: "bano-mampara-espejo-led",
+    img: "/trabajos/banos/reforma-bano-mampara-espejo-led.webp",
+    title: "Reforma de Baño Completa",
+    place: "Sierra de Madrid",
+    desc: "Alicatado nuevo, ducha de obra con mampara de cristal, espejo con luz LED y radiador toallero.",
+    alt: "Baño reformado con mampara de cristal y espejo con luz LED en la Sierra de Madrid",
+    titleAttr: "Reforma de baño con ducha y mampara",
+    width: 901,
+    height: 1200
+  },
+  {
+    id: "reforma-salon-suelo-madera",
+    img: "/trabajos/reformas/reforma-salon-suelo-madera.webp",
+    title: "Reforma de Salón con Suelo Nuevo",
+    place: "Sierra de Madrid",
+    desc: "Suelo de madera nuevo, paredes alisadas y pintadas e iluminación renovada.",
+    alt: "Salón reformado con suelo de madera y paredes pintadas en la Sierra de Madrid",
+    titleAttr: "Reforma de salón con suelo de madera",
+    width: 900,
+    height: 1200
   },
   {
     id: "piscina-manzanares",

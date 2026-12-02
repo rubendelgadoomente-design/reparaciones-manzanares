@@ -1047,6 +1047,14 @@ export const services: Service[] = [
         "q": "¿Hacéis reformas integrales en locales comerciales y oficinas en la Sierra de Madrid?",
         "a": "Sí, realizamos reformas comerciales adaptadas a normativas de accesibilidad, protección contra incendios y aislamiento acústico. Nos encargamos del proyecto técnico de actividad, la adecuación de las instalaciones eléctricas comerciales e industriales y la tramitación de licencias de apertura express en {location}."
       }
+    ],
+    "gallery": [
+      { "src": "/trabajos/reformas/reforma-salon-suelo-madera.webp", "alt": "Salón reformado con suelo de madera y paredes pintadas" },
+      { "src": "/trabajos/reformas/reforma-pared-revestimiento-piedra.webp", "alt": "Pared revestida con porcelánico efecto piedra en la reforma de un salón" },
+      { "src": "/trabajos/reformas/reforma-suelo-laminado-iluminacion.webp", "alt": "Estancia reformada con suelo laminado e iluminación nueva" },
+      { "src": "/trabajos/reformas/solado-porcelanico-imitacion-madera.webp", "alt": "Suelo porcelánico imitación madera recién colocado en una reforma" },
+      { "src": "/trabajos/reformas/reforma-local-diafano.webp", "alt": "Local reformado con tabiquería y falso techo nuevos" },
+      { "src": "/trabajos/reformas/reforma-integral-demolicion.webp", "alt": "Reforma integral en fase de demolición y nuevas instalaciones" }
     ]
   },
   {
@@ -1225,6 +1233,13 @@ export const services: Service[] = [
         "q": "¿Hacéis reformas de baños adaptados para personas mayores o con minusvalías en {location}?",
         "a": "Sí, nos especializamos en baños adaptados siguiendo el código de accesibilidad: instalamos platos de ducha a ras de suelo sin escalón, griferías con mandos de palanca gerontológica, asientos de ducha abatibles, barras de apoyo antideslizantes ancladas a la pared e inodoros con alturas especiales para facilitar la transferencia."
       }
+    ],
+    "gallery": [
+      { "src": "/trabajos/banos/reforma-bano-ducha-mueble-suspendido.webp", "alt": "Baño reformado con ducha, mueble suspendido y radiador toallero" },
+      { "src": "/trabajos/banos/reforma-bano-mampara-espejo-led.webp", "alt": "Baño reformado con mampara de cristal y espejo con luz LED" },
+      { "src": "/trabajos/banos/reforma-bano-banera-suelo-madera.webp", "alt": "Baño reformado con bañera y suelo imitación madera" },
+      { "src": "/trabajos/banos/reforma-bano-lavabo-inodoro.webp", "alt": "Baño reformado con mueble de lavabo, espejo e inodoro nuevos" },
+      { "src": "/trabajos/banos/reforma-bano-alicatado-en-obra.webp", "alt": "Operarios alicatando las paredes en la reforma de un baño" }
     ]
   }
   ,
@@ -1387,6 +1402,9 @@ export const services: Service[] = [
         "q": "¿Instaláis también puertas peatonales automáticas para jardines y parcelas?",
         "a": "Sí. Instalamos puertas peatonales de aluminio o PVC con automatismos de brazo articulado para accesos secundarios de jardines y chalets, alargando la vida del motor principal del garaje."
       }
+    ],
+    "gallery": [
+      { "src": "/trabajos/exteriores/puerta-garaje-seccional-negra.webp", "alt": "Garaje con puerta seccional negra y solado exterior nuevo" }
     ]
   },
   {
@@ -1437,6 +1455,11 @@ export const services: Service[] = [
         "q": "¿Qué mantenimiento requiere un toldo o pérgola?",
         "a": "Muy poco. Recomendamos no recoger el toldo si la lona está mojada por la lluvia (dejarlo secar primero para evitar moho), lavar la lona una vez al año con agua y jabón neutro (sin máquinas a presión), y revisar anualmente la tornillería de los anclajes a la fachada."
       }
+    ],
+    "gallery": [
+      { "src": "/trabajos/exteriores/pergola-madera-solera.webp", "alt": "Pérgola de madera sobre solera nueva en jardín" },
+      { "src": "/trabajos/exteriores/porche-madera-cesped-natural.webp", "alt": "Porche de madera junto a césped natural en jardín" },
+      { "src": "/trabajos/exteriores/porche-solado-bajo-terraza.webp", "alt": "Porche solado bajo terraza con canaleta de desagüe" }
     ]
   },
   {
@@ -1498,7 +1521,13 @@ export const services: Service[] = [
       { "src": "/trabajos/tejados/tejado-panel-sandwich-imitacion-teja-terminado.jpg", "alt": "Tejado de panel sándwich imitación teja terminado" },
       { "src": "/trabajos/tejados/cambio-integral-tejado-chalet-terminado.jpg", "alt": "Cambio integral de tejado de chalet terminado con panel sándwich" },
       { "src": "/trabajos/tejados/tejado-pizarra-impermeabilizacion-limahoya.jpg", "alt": "Impermeabilización de limahoya y encuentros en tejado de pizarra" },
-      { "src": "/trabajos/tejados/tejado-pizarra-sellado-chimenea.jpg", "alt": "Reparación y sellado de chimenea en tejado de pizarra" }
+      { "src": "/trabajos/tejados/tejado-pizarra-sellado-chimenea.jpg", "alt": "Reparación y sellado de chimenea en tejado de pizarra" },
+      { "src": "/trabajos/tejados/tejado-chalet-terminado.webp", "alt": "Chalet con el tejado de teja árabe reparado y terminado" },
+      { "src": "/trabajos/tejados/tejado-chalet-blanco-reparacion.webp", "alt": "Operarios reparando el tejado de teja árabe de un chalet" },
+      { "src": "/trabajos/tejados/tejado-operario-colocando-teja.webp", "alt": "Operario colocando teja árabe en la cubierta de un chalet" },
+      { "src": "/trabajos/tejados/tejado-retirada-teja-antigua.webp", "alt": "Retirada de la teja antigua para rehacer un tejado de teja árabe" },
+      { "src": "/trabajos/tejados/tejado-teja-arabe-faldon-reparado.webp", "alt": "Faldón de tejado de teja árabe tras la reparación" },
+      { "src": "/trabajos/tejados/tejado-teja-arabe-chalet-con-piscina.webp", "alt": "Tejado de teja árabe revisado y reparado en chalet con piscina" }
     ]
   },
   {
