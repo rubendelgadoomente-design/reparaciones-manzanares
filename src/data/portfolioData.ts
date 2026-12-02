@@ -12,6 +12,39 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
+    id: "tejado-teja-arabe-chalet",
+    img: "/trabajos/tejados/tejado-chalet-terminado.webp",
+    title: "Reparación de Tejado de Teja Árabe",
+    place: "Sierra de Madrid",
+    desc: "Retirada de la teja dañada, nueva base y recolocación de teja árabe en chalet con arcos.",
+    alt: "Chalet con el tejado de teja árabe reparado y terminado en la Sierra de Madrid",
+    titleAttr: "Reparación de tejado de teja árabe en chalet",
+    width: 901,
+    height: 1200
+  },
+  {
+    id: "piscina-solado-porcelanico",
+    img: "/trabajos/exteriores/piscina-solado-porcelanico.webp",
+    title: "Solado y Coronación de Piscina",
+    place: "Sierra de Madrid",
+    desc: "Nueva coronación y playa de piscina en porcelánico antideslizante en chalet.",
+    alt: "Piscina con solado porcelánico antideslizante y coronación nueva en chalet de la Sierra de Madrid",
+    titleAttr: "Solado de piscina en porcelánico",
+    width: 901,
+    height: 1200
+  },
+  {
+    id: "hormigon-impreso-camino",
+    img: "/trabajos/exteriores/hormigon-impreso-camino-jardin.webp",
+    title: "Camino de Hormigón Impreso",
+    place: "Sierra de Madrid",
+    desc: "Camino de acceso por el jardín en hormigón impreso con acabado imitación adoquín.",
+    alt: "Camino de jardín en hormigón impreso en vivienda de la Sierra de Madrid",
+    titleAttr: "Hormigón impreso en camino de jardín",
+    width: 904,
+    height: 1200
+  },
+  {
     id: "tejado-panel-sandwich",
     img: "/trabajos/tejados/tejado-panel-sandwich-retirada-teja-antigua.jpg",
     title: "Cambio Integral de Tejado con Panel Sándwich",
