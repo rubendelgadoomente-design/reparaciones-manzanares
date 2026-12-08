@@ -23,6 +23,7 @@ const ABIERTOS = ['Nuevo', 'Contactado', 'Presupuesto enviado', 'Aceptado'];
 const DIAS_PRESUPUESTO_PARADO = 5;
 const DIAS_OBRA_SIN_CERRAR = 30;
 const FECHA_ACUERDOS = '2026-10-23';
+const DIAS_AVISO_RESENA = 2;
 
 function safeEqual(a: string, b: string): boolean {
   const ha = crypto.createHash('sha256').update(a).digest();
@@ -106,7 +107,11 @@ function construirResumen(list: any[], hoy: string): string {
   const parados = grupo(c => c.estado === 'Presupuesto enviado' && diasDesde(c.updatedAt) >= DIAS_PRESUPUESTO_PARADO && !(c.proximaLlamada > hoy));
   const sinCerrar = grupo(c => c.estado === 'Aceptado' && diasDesde(c.updatedAt) >= DIAS_OBRA_SIN_CERRAR);
   const nuevos = grupo(c => c.estado === 'Nuevo' && diasDesde(c.createdAt || c.fecha) >= 1);
-  const resenas = grupo(c => c.estado === 'Finalizado' && !c.resenaPedida && (c.fecha || '') >= FECHA_ACUERDOS);
+  // Reseñas en dos pasos: primero "¿qué tal ha ido?", luego pedir la reseña.
+  // Solo avisa cuando lleva DIAS_AVISO_RESENA días sin hacerse, para no meter prisa el mismo día.
+  const finalizado = (c: any) => c.estado === 'Finalizado' && (c.fecha || '') >= FECHA_ACUERDOS && !c.resenaPedida;
+  const queTal = grupo(c => finalizado(c) && !c.queTalPreguntado && diasDesde(c.updatedAt) >= DIAS_AVISO_RESENA);
+  const resenas = grupo(c => finalizado(c) && c.queTalPreguntado && diasDesde(c.queTalPreguntado) >= DIAS_AVISO_RESENA);
 
   const linea = (c: any, detalle: string) => {
     const tel = c.telefono ? ` · ${esc(c.telefono)}` : '';
@@ -126,7 +131,8 @@ function construirResumen(list: any[], hoy: string): string {
     bloque('⏳ Presupuestos parados', parados, c => `${diasDesde(c.updatedAt)} días · ${euros(c.presupuesto)}`) +
     bloque('🔍 ¿Se hizo la obra?', sinCerrar, c => `aceptado hace ${diasDesde(c.updatedAt)} días`) +
     bloque('🆕 Nuevos sin contactar', nuevos, c => `${diasDesde(c.createdAt || c.fecha)} días`) +
-    bloque('⭐ Reseñas por pedir', resenas, () => '');
+    bloque('💬 Preguntar qué tal ha ido', queTal, c => `finalizado hace ${diasDesde(c.updatedAt)} días`) +
+    bloque('⭐ Reseñas por pedir', resenas, c => `preguntado hace ${diasDesde(c.queTalPreguntado)} días`);
 
   const fechaTxt = hoy.split('-').reverse().join('/');
   if (!cuerpo) return `☀️ <b>Buenos días, ${fechaTxt}</b>\n\nTodo al día: no hay nada pendiente en el CRM.`;

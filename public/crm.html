@@ -1514,7 +1514,8 @@
       <div class="modal-header">
         <h2 class="modal-title">Ficha Completa del Contacto</h2>
         <div>
-          <button class="btn btn-ghost btn-sm no-print" style="color:var(--green); border-color:var(--green);" onclick="pedirResena(currentFichaContactId)">Pedir reseña (WhatsApp)</button>
+          <button class="btn btn-ghost btn-sm no-print" style="color:var(--green); border-color:var(--green);" onclick="preguntarQueTal(currentFichaContactId)">1. ¿Qué tal ha ido? (WhatsApp)</button>
+          <button class="btn btn-ghost btn-sm no-print" style="color:var(--green); border-color:var(--green);" onclick="pedirResena(currentFichaContactId)">2. Pedir reseña (WhatsApp)</button>
           <button class="btn btn-ghost btn-sm no-print" onclick="editCurrentFicha()">Editar Ficha</button>
           <button class="btn btn-ghost btn-sm no-print" onclick="window.print()">Imprimir</button>
           <button class="modal-close" onclick="closeFichaModal()">×</button>
@@ -1546,6 +1547,7 @@
               <div class="detail-row"><span>Partner:</span><span id="f-partner">—</span></div>
               <div class="detail-row"><span>Tu Beneficio (Auto):</span><span id="f-beneficio" style="color:var(--accent); font-weight:bold;">0,00</span></div>
               <div class="detail-row"><span>Próxima llamada:</span><span id="f-proxima">—</span></div>
+              <div class="detail-row"><span>¿Qué tal? preguntado:</span><span id="f-quetal">—</span></div>
               <div class="detail-row"><span>Reseña pedida:</span><span id="f-resena">—</span></div>
               <div class="detail-row"><span>Reseña recibida:</span><span id="f-resena-recibida">—</span></div>
               <div class="detail-row" id="f-row-descarte" style="display: flex;"><span>Motivo Descarte:</span><span id="f-descarte">Precio demasiado alto</span></div>
@@ -2057,35 +2059,70 @@
       return d;
     }
 
+    // Reseñas en dos pasos:
+    //  1) "¿Qué tal ha ido?": seguimiento de calidad. Si algo fue mal, Rubén llama y lo arregla.
+    //  2) Pedir la reseña. Se pide a TODOS los clientes, también a los que tuvieron un problema
+    //     (una vez arreglado): Google prohíbe pedirla solo a los contentos.
+    function textoPreguntarQueTal(c) {
+      const nombre = (c.nombre || '').split(' ')[0];
+      const trabajo = c.servicio ? 'el trabajo de ' + String(c.servicio).toLowerCase() : 'el trabajo';
+      return 'Hola ' + nombre + ', soy Rubén de Reparaciones Manzanares. Quería saber qué tal ha quedado ' + trabajo +
+        ' y si está todo a su gusto. Si hay cualquier cosa que no esté bien, dígamelo y lo solucionamos. ¡Gracias!';
+    }
+
+    function textoPedirResena(c) {
+      const nombre = (c.nombre || '').split(' ')[0];
+      return 'Muchas gracias, ' + nombre + '. Una última cosa: nos ayudaría muchísimo que dejara su opinión sobre el trabajo en Google, ' +
+        'es solo un minuto: ' + RESENA_URL + ' ¡Gracias de nuevo por confiar en nosotros!';
+    }
+
     // Abre WhatsApp con el mensaje ya escrito. Tiene que abrirse en el mismo toque
     // (si no, el móvil lo bloquea), por eso usa la copia en memoria y guarda después.
-    function pedirResena(id) {
+    function whatsappCliente(id, texto, cambios, nota, aviso) {
       const c = contactosCache[id];
       if (!c) return;
-      if (!RESENA_URL) {
-        showToast("Falta configurar el enlace de reseñas de Google", "error");
-        return;
-      }
       const tel = telefonoWhatsApp(c.telefono);
       if (tel.length < 11) {
         showToast("El teléfono del cliente no parece válido para WhatsApp", "error");
         return;
       }
-      const nombre = (c.nombre || '').split(' ')[0];
-      const texto = 'Hola ' + nombre + ', soy Rubén de Reparaciones Manzanares. Muchas gracias por confiar en nosotros. ' +
-        'Si quedó contento con el trabajo, nos ayudaría muchísimo que nos dejara una reseña en Google, solo es un minuto: ' +
-        RESENA_URL + ' ¡Gracias!';
-      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(texto), '_blank');
+      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(texto(c)), '_blank');
 
-      const hoy = new Date().toISOString().slice(0, 10);
-      const actualizado = Object.assign({}, c, { resenaPedida: hoy, updatedAt: new Date().toISOString() });
-      actualizado.historial = (c.historial || []).concat([{ date: new Date().toISOString(), description: 'Reseña pedida por WhatsApp.' }]);
+      const actualizado = Object.assign({}, c, cambios, { updatedAt: new Date().toISOString() });
+      actualizado.historial = (c.historial || []).concat([{ date: new Date().toISOString(), description: nota }]);
       saveItem("contactos", actualizado).then(function() {
-        showToast("⭐ Reseña pedida a " + nombre, "success");
+        showToast(aviso + ' ' + (c.nombre || '').split(' ')[0], "success");
         if (currentFichaContactId === id) showFichaModal(id);
         const activeTab = document.querySelector('.nav-item.active');
         if (activeTab && activeTab.textContent.toLowerCase().includes('dashboard')) renderDashboard();
       }).catch(function() {});
+    }
+
+    function preguntarQueTal(id) {
+      const hoy = new Date().toISOString().slice(0, 10);
+      whatsappCliente(id, textoPreguntarQueTal, { queTalPreguntado: hoy },
+        'Preguntado por WhatsApp qué tal ha ido el trabajo.', '💬 Preguntado a');
+    }
+
+    function pedirResena(id) {
+      if (!RESENA_URL) {
+        showToast("Falta configurar el enlace de reseñas de Google", "error");
+        return;
+      }
+      const hoy = new Date().toISOString().slice(0, 10);
+      whatsappCliente(id, textoPedirResena, { resenaPedida: hoy },
+        'Reseña pedida por WhatsApp.', '⭐ Reseña pedida a');
+    }
+
+    async function marcarResenaRecibida(id) {
+      const c = contactosCache[id];
+      if (!c) return;
+      const actualizado = Object.assign({}, c, { resenaRecibida: true, updatedAt: new Date().toISOString() });
+      actualizado.historial = (c.historial || []).concat([{ date: new Date().toISOString(), description: 'Reseña en Google recibida' }]);
+      try { await saveItem("contactos", actualizado); } catch (e) { return; }
+      showToast("✅ Reseña apuntada", "success");
+      if (currentFichaContactId === id) showFichaModal(id);
+      renderDashboard();
     }
 
     function handleImageSelection(e) {
@@ -2217,7 +2254,7 @@
       // Al finalizar un trabajo se abre la ficha para pedir la reseña con un toque
       const recienFinalizado = estado === 'Finalizado' && (!existing || existing.estado !== 'Finalizado');
       if (recienFinalizado && !contactoFinal.resenaPedida) {
-        showToast("⭐ Trabajo finalizado: pulsa \"Pedir reseña\" en la ficha", "info");
+        showToast(contactoFinal.queTalPreguntado ? "⭐ Trabajo finalizado: pulsa \"2. Pedir reseña\" en la ficha" : "⭐ Trabajo finalizado: pulsa \"1. ¿Qué tal ha ido?\" en la ficha", "info");
         showFichaModal(id);
       } else if (currentFichaContactId === id) {
         showFichaModal(id);
@@ -2254,6 +2291,7 @@
       const fben = document.getElementById('f-beneficio'); if(fben) fben.textContent = fmtMoney(calcularBeneficio(contact));
       document.getElementById('f-partner').textContent = contact.partner || 'Sin asignar';
       document.getElementById('f-proxima').textContent = contact.proximaLlamada ? fmtDate(contact.proximaLlamada) : '—';
+      document.getElementById('f-quetal').textContent = contact.queTalPreguntado ? 'Sí, el ' + fmtDate(contact.queTalPreguntado) : 'No';
       document.getElementById('f-resena').textContent = contact.resenaPedida ? 'Sí, el ' + fmtDate(contact.resenaPedida) : 'No';
       const fResRec = document.getElementById('f-resena-recibida');
       if (fResRec) {
@@ -2405,7 +2443,11 @@
       const parados = grupo(c => c.estado === 'Presupuesto enviado' && diasDesde(c.updatedAt) >= DIAS_PRESUPUESTO_PARADO && !(c.proximaLlamada > hoy));
       const sinCerrar = grupo(c => c.estado === 'Aceptado' && diasDesde(c.updatedAt) >= DIAS_OBRA_SIN_CERRAR);
       const nuevos = grupo(c => c.estado === 'Nuevo' && diasDesde(c.createdAt || c.fecha) >= 1);
-      const resenas = grupo(c => c.estado === 'Finalizado' && !c.resenaPedida && (c.fecha || '') >= FECHA_ACUERDOS);
+      const finalizadoReciente = c => c.estado === 'Finalizado' && (c.fecha || '') >= FECHA_ACUERDOS;
+      const queTal = grupo(c => finalizadoReciente(c) && !c.resenaPedida && !c.queTalPreguntado);
+      const resenas = grupo(c => finalizadoReciente(c) && !c.resenaPedida && c.queTalPreguntado);
+      const dejada = grupo(c => finalizadoReciente(c) && c.resenaPedida && !c.resenaRecibida
+        && diasDesde(c.resenaPedida) >= DIAS_COMPROBAR_RESENA && diasDesde(c.resenaPedida) <= DIAS_COMPROBAR_RESENA + 7);
 
       const fila = (c, detalle, boton) => `
         <div class="detail-row" style="cursor:pointer; gap:10px; align-items:center;" onclick="showFichaModal('${c.id}')">
@@ -2428,8 +2470,12 @@
           c => diasDesde(c.updatedAt) + ' días · ' + fmtMoney(c.facturado || c.presupuesto)) +
         bloque('🆕 Nuevos sin contactar', 'Llevan más de un día en "Nuevo".', nuevos,
           c => diasDesde(c.createdAt || c.fecha) + ' días') +
-        bloque('⭐ Reseñas por pedir', 'Trabajos finalizados a los que aún no se ha pedido reseña.', resenas,
-          c => '', c => ` <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); pedirResena('${c.id}')">Pedir reseña</button>`);
+        bloque('💬 Preguntar qué tal ha ido', 'Trabajos finalizados. Paso 1: pregunta al cliente si todo está bien.', queTal,
+          c => '', c => ` <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); preguntarQueTal('${c.id}')">¿Qué tal ha ido?</button>`) +
+        bloque('⭐ Reseñas por pedir', 'Paso 2: ya le preguntaste qué tal. Pide la reseña a todos (si hubo algún problema, después de arreglarlo).', resenas,
+          c => 'preguntado hace ' + diasDesde(c.queTalPreguntado) + ' días', c => ` <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); pedirResena('${c.id}')">Pedir reseña</button>`) +
+        bloque('🔎 ¿Dejó la reseña?', 'Se la pediste hace unos días. Mira en Google si la ha dejado y márcalo.', dejada,
+          c => 'pedida hace ' + diasDesde(c.resenaPedida) + ' días', c => ` <button class="btn btn-success btn-sm" onclick="event.stopPropagation(); marcarResenaRecibida('${c.id}')">Sí, la dejó</button>`);
 
       document.getElementById('tareas-hoy').innerHTML = html ||
         '<p style="color:var(--text2); font-size:.85rem;">Todo al día. No hay nada pendiente para hoy.</p>';
@@ -2702,6 +2748,7 @@
     // Contactos con partner asignado: reglas de PARTNERS. Contactos antiguos sin partner
     // (anteriores a FECHA_ACUERDOS): reglas antiguas por servicio, para no alterar lo ya liquidado.
     const FECHA_ACUERDOS = '2026-10-23';
+    const DIAS_COMPROBAR_RESENA = 3; // días tras pedir la reseña para comprobar si la dejó
     function calcularBeneficiosDesglosados(c) {
       const vacio = { fijo: 0, porcentaje: 0, total: 0, pct: 0 };
       const estado = (c.estado || '').toLowerCase();
@@ -3058,9 +3105,9 @@
         return;
       }
 
-      const headers = ['Fecha', 'Nombre', 'Teléfono', 'Email', 'Localidad', 'Servicio', 'Origen', 'Estado', 'Prioridad', 'Presupuesto (€)', 'Facturado (€)', 'Motivo Descarte', 'Partner', 'Comisión (€)', 'Próxima llamada', 'Reseña pedida', 'Reseña recibida', 'Creado', 'Actualizado'];
+      const headers = ['Fecha', 'Nombre', 'Teléfono', 'Email', 'Localidad', 'Servicio', 'Origen', 'Estado', 'Prioridad', 'Presupuesto (€)', 'Facturado (€)', 'Motivo Descarte', 'Partner', 'Comisión (€)', 'Próxima llamada', '¿Qué tal? preguntado', 'Reseña pedida', 'Reseña recibida', 'Creado', 'Actualizado'];
       const rows = filteredContacts.map(c => [
-        c.fecha, c.nombre, c.telefono, c.email || '', c.localidad, c.servicio, c.origen, c.estado, c.prioridad, c.presupuesto || 0, c.facturado || 0, c.motivoDescarte || '', c.partner || '', calcularBeneficio(c).toFixed(2), c.proximaLlamada || '', c.resenaPedida || '', c.resenaRecibida ? 'Sí' : 'No', c.createdAt, c.updatedAt
+        c.fecha, c.nombre, c.telefono, c.email || '', c.localidad, c.servicio, c.origen, c.estado, c.prioridad, c.presupuesto || 0, c.facturado || 0, c.motivoDescarte || '', c.partner || '', calcularBeneficio(c).toFixed(2), c.proximaLlamada || '', c.queTalPreguntado || '', c.resenaPedida || '', c.resenaRecibida ? 'Sí' : 'No', c.createdAt, c.updatedAt
       ]);
 
       const csvContent = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(';')).join('\n');
