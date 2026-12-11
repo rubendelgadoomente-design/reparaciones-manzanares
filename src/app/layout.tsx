@@ -439,6 +439,9 @@ export default function RootLayout({
             <p style={{ color: '#A0AEC0', fontSize: '0.85rem' }}>
               © 2026 Reparaciones Manzanares. Todos los derechos reservados. | Técnicos Autorizados Comunidad de Madrid.
             </p>
+            <p style={{ color: '#A0AEC0', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+              <a href="https://www.comerciantesmanzanares.es/comercios/reparaciones-manzanares" target="_blank" rel="noopener" style={{ color: '#A0AEC0', textDecoration: 'none' }}>Socio de la Asociación de Comerciantes de Manzanares el Real</a>
+            </p>
           </div>
         </footer>
 
