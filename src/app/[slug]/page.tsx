@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description = `¿Fuga de agua o desagüe atascado en ${location}? Desatascos y desatrancos con máquina, fugas y termos 24h. ${LLEGADA}: ${PHONE_NUMBER}.`;
   } else if (service.id === 'electricidad') {
     title = fit(`Electricista Urgente en ${location} | Averías y Cuadros`, `Electricista Urgente en ${location}`);
+    description = `Electricista en ${location}: apagones, saltos del diferencial, cortocircuitos, cuadros eléctricos y boletines (CIE). Tarifas claras. ${LLEGADA}: ${PHONE_NUMBER}.`;
   } else if (service.id === 'persianas') {
     title = fit(`Reparación de Persianas en ${location} | Mosquiteras`, `Reparación de Persianas en ${location}`);
     description = `Reparación de persianas y mosquiteras en ${location}: cintas rotas, lamas, ejes y motores. Precio cerrado antes de empezar y sin intermediarios: ${PHONE_NUMBER}.`;
@@ -83,6 +84,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: 'Cerrajeros en Collado Villalba 24h | Apertura sin Romper',
       description: 'Cerrajería urgente en Collado Villalba: aperturas sin romper, cambio de bombín y cerraduras de portal y garaje. 24h: ' + PHONE_NUMBER + '.'
     },
+    'cerrajero-manzanares-el-real': {
+      title: 'Cerrajeros en Manzanares el Real 24h | Apertura sin Romper',
+      description: 'Cerrajeros 24h en Manzanares el Real: abrimos puertas sin romper, cambio de bombín y cerraduras de casa, portal y garaje. Llama al ' + PHONE_NUMBER + '.'
+    },
     'cerrajero-guadarrama': {
       title: 'Cerrajeros en Guadarrama 24h | Apertura sin Romper',
       description: 'Cerrajeros 24h en Guadarrama: abrimos puertas sin romper, cerraduras bloqueadas por el frío y cambio de bombín. 24h: ' + PHONE_NUMBER + '.'
@@ -94,6 +99,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     'persianista-miraflores-de-la-sierra': {
       title: 'Persianas y Mosquiteras en Miraflores de la Sierra',
       description: `Reparación de persianas y mosquiteras en Miraflores de la Sierra: cintas rotas, lamas caídas, motores y mallas. Precio cerrado sin intermediarios: ${PHONE_NUMBER}.`
+    },
+    'persianista-manzanares-el-real': {
+      title: 'Persianas y Mosquiteras en Manzanares el Real',
+      description: `Reparación de persianas y mosquiteras en Manzanares el Real: cintas rotas, lamas caídas, ejes, motores y mallas. Precio cerrado sin intermediarios: ${PHONE_NUMBER}.`
     },
     'fontanero-soto-del-real': {
       title: 'Desatascos y Fontanero en Soto del Real | Urgente 24h',
@@ -131,6 +140,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     'reformas-integrales-colmenar-viejo': {
       title: 'Reformas en Colmenar Viejo | Baños, Cocinas e Integrales',
       description: `Reformas en Colmenar Viejo: baños, cocinas, pisos y chalets completos. Visita y presupuesto cerrado por escrito gratis, un solo interlocutor. Llama al ${PHONE_NUMBER}.`
+    },
+    'reformas-integrales-moralzarzal': {
+      title: 'Reformas en Moralzarzal | Baños, Cocinas e Integrales',
+      description: `Reformas en Moralzarzal: baños, cocinas, pisos y chalets completos. Visita y presupuesto cerrado por escrito gratis, un solo interlocutor. Llama al ${PHONE_NUMBER}.`
     },
     'reformas-integrales-guadarrama': {
       title: 'Reformas en Guadarrama | Baños, Cocinas e Integrales',

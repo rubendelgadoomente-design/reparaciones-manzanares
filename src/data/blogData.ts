@@ -336,7 +336,7 @@ export const blogPosts: BlogPost[] = [
     imageUrl: "/blog/diferencial-salta.svg",
     relatedServiceSlug: "electricista-manzanares-el-real",
     content: `
-      <p>Ante bloqueos graves, contar con un <a href="/electricista-colmenar-viejo">electricista en Colmenar Viejo</a> o tu municipio local te ahorrar&aacute; muchos dolores de cabeza.</p>
+      <p>Ante bloqueos graves, contar con un <a href="/electricista-colmenar-viejo">electricista en Colmenar Viejo</a>, <a href="/electricista-collado-villalba">electricista en Collado Villalba</a> o tu municipio local te ahorrar&aacute; muchos dolores de cabeza.</p>
       <p>Estás tranquilamente en casa y de repente... oscuridad total. Vas al cuadro eléctrico general y ves que una de las palancas, concretamente el **diferencial**, se ha bajado. Intentas subirla pero vuelve a saltar inmediatamente con un chasquido. ¿Te suena esta situación?</p>
       <p>Que salte el diferencial es uno de los problemas eléctricos domésticos más comunes, pero también de los más molestos. En esta guía te explicamos de forma sencilla qué es este elemento, por qué salta y cómo puedes localizar el origen de la avería tú mismo en cinco minutos.</p>
 
