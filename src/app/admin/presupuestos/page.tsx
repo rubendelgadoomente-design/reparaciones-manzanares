@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import * as mammoth from 'mammoth';
 
 export default function PresupuestosPage() {
@@ -28,6 +28,14 @@ export default function PresupuestosPage() {
   );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Los navegadores que se abren dentro de WhatsApp, Facebook, Instagram, Telegram...
+  // no dejan imprimir ni guardar en PDF: el botón no hace nada. Lo detectamos para avisar.
+  const [navegadorInterno, setNavegadorInterno] = useState(false);
+  useEffect(() => {
+    const ua = navigator.userAgent || '';
+    setNavegadorInterno(/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Telegram|Line\/|; wv\)/i.test(ua) || typeof window.print !== 'function');
+  }, []);
 
   // Guarda una copia en el registro (/admin/presupuestos/historial). Nunca bloquea al usuario.
   const registrar = (tipo: 'importar_word' | 'generar_pdf', data: object) => {
@@ -131,7 +139,10 @@ export default function PresupuestosPage() {
 
   const handlePrint = () => {
     registrar('generar_pdf', { emisor, cliente, partidas, notas, subtotal, iva, total });
-    window.print();
+    if (navegadorInterno) {
+      alert('Este navegador (el de dentro de WhatsApp, Facebook, Instagram...) no permite crear PDF.\n\nToca el menú (⋮ o ···) y elige "Abrir en Chrome" o "Abrir en Safari", y vuelve a pulsar "Generar PDF".');
+    }
+    try { window.print(); } catch { /* sin impresión disponible: ya se ha avisado */ }
   };
 
   const subtotal = partidas.reduce((acc, part) => acc + (Number(part.precio) || 0), 0);
@@ -152,7 +163,7 @@ export default function PresupuestosPage() {
     <>
       <style dangerouslySetInnerHTML={{__html: `
         /* HIDE GLOBAL ELEMENTS */
-        nav, footer, .mobile-sticky-bar { display: none !important; }
+        nav, footer, .mobile-sticky-bar, .whatsapp-btn { display: none !important; }
         body { background-color: #f1f5f9; margin: 0; padding: 0 !important; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
         
         * { box-sizing: border-box; }
@@ -410,6 +421,12 @@ export default function PresupuestosPage() {
           
           <div className="print-btn-container">
             <button className="btn-print" onClick={handlePrint}>🖨️ Generar PDF</button>
+            {navegadorInterno && (
+              <p style={{fontSize: '13px', color: '#b45309', background: '#fffbeb', border: '1px solid #fcd34d', borderRadius: '8px', padding: '8px 10px', margin: '8px 0 0'}}>
+                ⚠️ Estás en el navegador de una app (WhatsApp, Facebook...). Ábrelo en Chrome o Safari para poder guardar el PDF.
+              </p>
+            )}
+            <p style={{fontSize: '12px', color: '#64748b', textAlign: 'center', margin: '8px 0 0'}}>En el móvil: en la ventana que se abre, elige «Guardar como PDF» (Android) o el botón de compartir → «Guardar en Archivos» (iPhone).</p>
             <p style={{fontSize: '11px', color: '#94a3b8', textAlign: 'center', margin: '8px 0 0'}}>Se guarda una copia de cada documento importado y generado.</p>
           </div>
         </div>
