@@ -14,7 +14,7 @@ import { sql } from '@vercel/postgres';
 // - ZADARMA_IGNORAR: números que no deben crear contactos (p. ej. el móvil personal),
 //   separados por comas. Opcional.
 
-const SECRET = process.env.ZADARMA_SECRET || '';
+const SECRET = (process.env.ZADARMA_SECRET || '').trim();
 const IGNORAR = (process.env.ZADARMA_IGNORAR || '')
   .split(',')
   .map(n => ultimos9(n))
