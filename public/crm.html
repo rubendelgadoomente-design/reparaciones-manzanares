@@ -2978,6 +2978,7 @@
             <tbody>${filas}</tbody>
           </table>
         </div>
+        ${r.aviso ? `<p style="color:var(--yellow, #fbbf24); font-size:.8rem; margin-top:.5rem;">${escapeHtml(r.aviso)}</p>` : ''}
         <p style="color:var(--text2); font-size:.75rem; margin-top:.5rem;">El mes en curso va hasta hoy. Datos de ${fmtDateTime(r.actualizado)}.</p>`;
     }
     function copiarLlamadasMes() {
