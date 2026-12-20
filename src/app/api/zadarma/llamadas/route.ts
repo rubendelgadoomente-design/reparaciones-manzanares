@@ -5,11 +5,16 @@ import { zadarmaConfigurado, zadarmaGet, ultimos9, numerosIgnorados } from '@/li
 // Resumen de llamadas ENTRANTES por mes, sacado de las estadísticas de la centralita de Zadarma.
 // Es la fuente fiable (cuenta todas, aunque no hayan creado contacto en el CRM).
 // No cuenta los números de ZADARMA_IGNORAR (móvil personal, pruebas).
-// Zadarma solo permite 3 consultas de estadísticas por minuto: guardamos el resultado 30 min.
+// Zadarma limita las consultas de estadísticas por minuto: guardamos el resultado 30 min
+// y pedimos solo los últimos 6 meses (una consulta por mes).
 
-const MESES = 12;
+const MESES = 6;
 const CACHE_MS = 30 * 60 * 1000;
 let cache: { at: number; datos: any } | null = null;
+
+function ymd(d: Date): string {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 
 function fechaMadrid(d: Date): string {
   return d.toLocaleString('sv-SE', { timeZone: 'Europe/Madrid' }).slice(0, 19);
@@ -39,30 +44,54 @@ export async function GET(request: Request) {
 
   const ahora = new Date();
   const inicio = new Date(ahora.getFullYear(), ahora.getMonth() - (MESES - 1), 1);
-  const start = fechaMadrid(inicio).slice(0, 10) + ' 00:00:00';
-  const end = fechaMadrid(ahora);
 
   try {
-    // Una fila por tramo de llamada; paginamos de 1000 en 1000 (máximo 3 páginas por los límites).
+    // Pedimos mes a mes: con periodos largos Zadarma devuelve la lista vacía.
+    // Sin filtro call_type: las entrantes se reconocen porque su pbx_call_id empieza por "in_".
     const filas: any[] = [];
-    for (let pagina = 0; pagina < 3; pagina++) {
-      const r = await zadarmaGet('/v1/statistics/pbx/', {
-        start,
-        end,
-        version: '2',
-        call_type: 'in',
-        skip: String(pagina * 1000),
-        limit: '1000',
-      });
-      const lote = Array.isArray(r.stats) ? r.stats : [];
-      filas.push(...lote);
-      if (lote.length < 1000) break;
+    const diagnostico: Record<string, number> = {};
+    for (let i = 0; i < MESES; i++) {
+      const desde = new Date(inicio.getFullYear(), inicio.getMonth() + i, 1);
+      const hasta = new Date(inicio.getFullYear(), inicio.getMonth() + i + 1, 1);
+      const start = ymd(desde) + ' 00:00:00';
+      const end = hasta > ahora ? fechaMadrid(ahora) : ymd(new Date(hasta.getTime() - 86400000)) + ' 23:59:59';
+      let total = 0;
+      for (let pagina = 0; pagina < 3; pagina++) {
+        const r = await zadarmaGet('/v1/statistics/pbx/', {
+          start,
+          end,
+          version: '2',
+          skip: String(pagina * 1000),
+          limit: '1000',
+        });
+        const lote = Array.isArray(r.stats) ? r.stats : [];
+        if (!Array.isArray(r.stats)) console.warn('Zadarma statistics/pbx sin "stats". Claves:', Object.keys(r));
+        filas.push(...lote);
+        total += lote.length;
+        if (lote.length < 1000) break;
+      }
+      diagnostico[start.slice(0, 7)] = total;
+    }
+    console.log('Zadarma statistics/pbx filas por mes:', JSON.stringify(diagnostico));
+    if (filas.length) {
+      console.log('Zadarma statistics/pbx campos de una fila:', Object.keys(filas[0]).join(','));
+    } else {
+      // Diagnóstico: ¿aparecen las llamadas en las estadísticas generales (no de centralita)?
+      try {
+        const g = await zadarmaGet('/v1/statistics/', { start: ymd(new Date(ahora.getFullYear(), ahora.getMonth(), 1)) + ' 00:00:00', end: fechaMadrid(ahora) });
+        const lista = Array.isArray(g.stats) ? g.stats : [];
+        console.log('Zadarma statistics (general) este mes:', lista.length, 'filas. Claves respuesta:', Object.keys(g).join(','), lista[0] ? 'Campos: ' + Object.keys(lista[0]).join(',') : '');
+      } catch (e: any) {
+        console.log('Zadarma statistics (general) error:', e?.message);
+      }
     }
 
     // Una llamada puede tener varias filas (suena en varias extensiones): agrupamos por pbx_call_id.
     const ignorar = numerosIgnorados();
     const llamadas = new Map<string, { mes: string; tel: string; contestada: boolean; segundos: number; grabada: boolean }>();
     for (const f of filas) {
+      const pbxId = String(f.pbx_call_id || '');
+      if (pbxId && !pbxId.startsWith('in_')) continue; // saliente
       const tel = ultimos9(f.clid);
       if (tel && ignorar.includes(tel)) continue;
       const id = String(f.pbx_call_id || f.call_id || Math.random());

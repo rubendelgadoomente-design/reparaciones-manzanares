@@ -5,8 +5,8 @@ import crypto from 'crypto';
 // - ZADARMA_KEY: la clave "Key" de la API de Zadarma.
 // - ZADARMA_SECRET: la clave "Secret" (la misma que ya usan los avisos de llamadas).
 
-const KEY = process.env.ZADARMA_KEY || '';
-const SECRET = process.env.ZADARMA_SECRET || '';
+const KEY = (process.env.ZADARMA_KEY || '').trim();
+const SECRET = (process.env.ZADARMA_SECRET || '').trim();
 
 export function zadarmaConfigurado(): boolean {
   return Boolean(KEY && SECRET);
