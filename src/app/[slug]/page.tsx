@@ -173,7 +173,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 const PROJECT_SERVICES = ['radon', 'cerramientos', 'pintura'];
 
 // Urgencias sin servicio nocturno (Nacho no atiende 24h, 20/12/2026): no prometer "24h".
-const SIN_24H = ['fontaneria', 'electricidad'];
+const SIN_24H = ['fontaneria', 'electricidad', 'calderas'];
 
 // Contenido extra para páginas concretas (según Search Console)
 type PageExtra = { h1?: string; heading: string; paragraphs: string[]; faqs: { q: string; a: string }[] };
