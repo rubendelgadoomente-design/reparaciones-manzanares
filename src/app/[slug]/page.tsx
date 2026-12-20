@@ -114,7 +114,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     'fontanero-colmenar-viejo': {
       title: 'Desatascos Urgentes 24h en Colmenar Viejo | Fontanero',
-      description: `Desatascos urgentes 24h en Colmenar Viejo: fregaderos, inodoros, bajantes y arquetas, con máquina. También fugas y termos. ${LLEGADA}: ${PHONE_NUMBER}.`
+      description: `Fontanero en Colmenar Viejo: fugas de agua, desatascos con máquina, termos y grifos. Presupuesto claro antes de empezar. Llama al ${PHONE_NUMBER}.`
+    },
+    'electricista-guadarrama': {
+      title: 'Electricista Urgente en Guadarrama | Averías y Cuadros',
+      description: `Electricista en Guadarrama: saltos del diferencial, apagones tras tormentas, cuadros y boletines en chalets y segundas residencias. Llama al ${PHONE_NUMBER}.`
     },
     'cerramientos-pvc-collado-villalba': {
       title: 'Ventanas de Aluminio en Collado Villalba | Cerramientos',
@@ -291,6 +295,52 @@ const tejadosExtra = (loc: string, local: string, faqLocal: { q: string; a: stri
   ]
 });
 
+// Fontanero Colmenar Viejo: la página con más impresiones de la web (Search Console, dic. 2026).
+// Búsquedas de fugas de agua y desatascos en la 2ª página de Google.
+const fontaneroColmenarExtra: PageExtra = {
+  heading: `Fugas de agua y desatascos en Colmenar Viejo`,
+  paragraphs: [
+    `¿Te ha llegado una factura del Canal más alta de lo normal, ves una mancha de humedad en el techo o el contador gira con todos los grifos cerrados? Es casi seguro una fuga. En Colmenar Viejo buscamos de dónde sale el agua antes de picar, para abrir solo donde hace falta y no levantarte medio baño o media cocina.`,
+    `Reparamos fugas en tuberías empotradas, en la acometida del jardín, en termos y calentadores, en cisternas que no paran de cargar y en grifos que gotean. En pisos de La Estación, Los Arcos o el centro lo más habitual son las tuberías antiguas bajo el suelo del baño o la cocina; en los chalets de Adelfillas, El Mirador o San Andrés, la tubería enterrada del jardín y la arqueta.`,
+    `También desatascamos fregaderos, inodoros, duchas, bajantes y arquetas con máquina desatascadora, y te dejamos el desagüe comprobado antes de irnos. Antes de empezar cualquier trabajo te decimos el precio.`
+  ],
+  faqs: [
+    {
+      q: `¿Cómo sé si tengo una fuga de agua en casa en Colmenar Viejo?`,
+      a: `Cierra todos los grifos y mira el contador: si sigue girando, hay una fuga. Otras señales son una factura del Canal más alta de lo habitual, manchas de humedad en paredes o techos, el suelo que se levanta o el ruido de agua correr cuando nadie está usando nada.`
+    },
+    {
+      q: `¿Tenéis que romper mucho para arreglar una fuga en Colmenar Viejo?`,
+      a: `No más de lo necesario. Primero localizamos por dónde sale el agua y después abrimos solo en ese punto. Así la reparación es más rápida y barata, y el arreglo de alicatado o de suelo es mínimo.`
+    },
+    {
+      q: `La fuga viene del vecino de arriba, ¿qué hago?`,
+      a: `Avisa al vecino y, si tenéis seguro de hogar, a vuestras aseguradoras. Nosotros localizamos la fuga y la reparamos, y te dejamos fotos y un parte del trabajo por si el seguro lo pide.`
+    }
+  ]
+};
+
+// Reformas de cocinas en Collado Villalba (Search Console, dic. 2026: "reforma de cocina en collado villalba").
+// Precios orientativos estimados (los mismos del blog de cocinas), pendientes de confirmar con Nacho.
+const cocinasVillalbaExtra: PageExtra = {
+  heading: `Reformas de cocinas en Collado Villalba: qué incluye y cuánto cuesta`,
+  paragraphs: [
+    `Reformamos cocinas en Collado Villalba de principio a fin: quitamos la cocina vieja y el alicatado, renovamos fontanería y electricidad, ponemos suelo y paredes nuevas, montamos los muebles y la encimera y dejamos los electrodomésticos conectados. Lo hacemos tanto en pisos de Los Belgas, Parque de la Coruña o el centro como en chalets de Fontenebro, Cantos Altos o Las Suertes.`,
+    `Precios orientativos en Collado Villalba (sin IVA, según tamaño y materiales): una cocina de 10 m² en gama media sale por unos 12.000 € sin electrodomésticos; en general, entre 7.000 y 20.000 € según la gama de muebles y encimera. Si solo quieres cambiar muebles y encimera sin obra, sale bastante más barato. Te damos el precio exacto, cerrado y por escrito, después de la visita, que es gratis.`,
+    `Tú hablas con una sola persona de la visita a la entrega. Coordinamos albañil, fontanero, electricista y montador, nos ocupamos del escombro y de la Declaración Responsable en el Ayuntamiento de Collado Villalba, y te damos fecha de inicio y de fin antes de empezar.`
+  ],
+  faqs: [
+    {
+      q: `¿Cuánto tarda una reforma de cocina en Collado Villalba?`,
+      a: `Una reforma completa suele llevar de 2 a 4 semanas de obra, según si hay que mover tomas de agua o tirar tabiques. Los muebles se encargan antes de empezar para que estés sin cocina el menor tiempo posible.`
+    },
+    {
+      q: `¿Puedo abrir la cocina al salón en Collado Villalba?`,
+      a: `Sí, en muchos casos. Si el tabique no es de carga, abrir la cocina al salón es una obra habitual. Si hay que mover desagües, lo valoramos en la visita. Te decimos qué permiso hace falta en el Ayuntamiento de Collado Villalba y lo tramitamos nosotros.`
+    }
+  ]
+};
+
 const pageExtras: Record<string, PageExtra> = {
   'cerrajero-colmenar-viejo': cerrajeroExtra(
     'Colmenar Viejo',
@@ -372,7 +422,9 @@ const pageExtras: Record<string, PageExtra> = {
   'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
   'cerramientos-pvc-collado-villalba': aluminioExtra('Collado Villalba'),
   'cerramientos-pvc-colmenar-viejo': aluminioExtra('Colmenar Viejo'),
-  'cerramientos-pvc-guadarrama': aluminioExtra('Guadarrama')
+  'cerramientos-pvc-guadarrama': aluminioExtra('Guadarrama'),
+  'fontanero-colmenar-viejo': fontaneroColmenarExtra,
+  'reformas-cocinas-collado-villalba': cocinasVillalbaExtra
 };
 
 // Reverse search to decode the slug
