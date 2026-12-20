@@ -10,7 +10,7 @@ const WA_LINK = `https://wa.me/34${PHONE_RAW}?text=Hola,%20necesito%20informaci%
 
 export const metadata: Metadata = {
   title: { absolute: 'Reparaciones Manzanares | Fontanería, Electricidad, Cerrajería' },
-  description: '¿Buscas reparaciones del hogar en Manzanares el Real y la Sierra? Fontanería, electricidad y cerrajería de urgencia 24h. Llama al 919 930 963.',
+  description: '¿Buscas reparaciones del hogar en Manzanares el Real y la Sierra? Fontanería y electricidad urgente, cerrajería 24h. Llama al 919 930 963.',
   alternates: {
     canonical: 'https://www.reparacionesmanzanares.es'
   }
@@ -114,7 +114,7 @@ export default function Home() {
               Tu servicio técnico de confianza en toda la Sierra Norte. Trato directo, garantía por escrito y precios sin sorpresas.
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 2.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '1.1rem', color: '#CBD5E1', textAlign: 'left' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}><span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span> Atención inmediata y urgente 24h</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}><span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span> Atención urgente, cerrajería 24h</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}><span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span> Presupuesto sin compromiso y sin intermediarios</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}><span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span> Contacto directo por teléfono y WhatsApp</li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}><span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span> Cobertura completa en toda la Sierra Norte</li>
@@ -202,7 +202,7 @@ export default function Home() {
       <section style={{ padding: '6rem 0', backgroundColor: 'white' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <h2 style={{ fontSize: '2.5rem', color: 'var(--color-primary)' }}>Nuestros Servicios Profesionales 24h</h2>
+            <h2 style={{ fontSize: '2.5rem', color: 'var(--color-primary)' }}>Nuestros Servicios Profesionales</h2>
             <p style={{ color: 'var(--color-text-muted)', fontSize: '1.15rem', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
               Contamos con técnicos autorizados en los principales oficios para garantizar soluciones de calidad en una única llamada.
             </p>
@@ -221,7 +221,7 @@ export default function Home() {
                 icon: '💧'
               },
               {
-                title: 'Electricidad 24h',
+                title: 'Electricidad Urgente',
                 desc: 'Solución a cortocircuitos, apagones y saltos de diferencial. Boletines eléctricos y cuadros.',
                 slug: 'electricista-manzanares-el-real',
                 icon: '⚡'

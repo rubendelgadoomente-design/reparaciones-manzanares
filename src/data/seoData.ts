@@ -246,7 +246,7 @@ export const services: Service[] = [
       "Los desatascos y desatrancos son de los avisos más habituales en la sierra. Desatascamos fregaderos, inodoros, duchas, bañeras, bajantes y arquetas con máquina desatascadora de espiral, incluidas las arquetas de la parcela, donde se acumulan grasas, toallitas y raíces de los árboles del jardín. Antes de empezar te decimos el precio, y al terminar comprobamos que el agua corre con normalidad. Si el atasco está en la red general del municipio, te lo decimos claramente para que no pagues algo que no te corresponde.",
       "Nuestra empresa colabora estrechamente con proveedores líderes en el sector para ofrecer componentes y repuestos que cumplan con los más estrictos estándares de durabilidad y ahorro de agua. Recomendamos e instalamos griferías ecológicas y sistemas de descarga de marcas reputadas como Roca, Grohe, Tres, Hansgrohe y mecanismos de alimentación y evacuación Geberit. Esto garantiza no solo un correcto comportamiento funcional, sino también una reducción directa en el consumo de agua del hogar.",
       "Asimismo, el mantenimiento e instalación de sistemas de producción de agua caliente sanitaria (ACS), como termos eléctricos con calderines vitrificados de las marcas Junkers, Ariston o Fleck, forman parte fundamental de nuestra actividad habitual. Analizamos las necesidades volumétricas de cada familia y configuramos ánodos de magnesio específicos para proteger el equipo contra la corrosión electrolítica y acumulación de sedimentos calcáreos en las resistencias de calentamiento.",
-      "Ofrecemos un servicio de atención urgente las 24 horas del día, así como planes de mantenimiento preventivo para comunidades de vecinos y locales de restauración. La limpieza periódica de arquetas resulta esencial para evitar retornos indeseados de aguas fecales y proliferación de olores insalubres. La respuesta rápida de un instalador autorizado garantiza la seguridad de su hogar."
+      "Atendemos urgencias de fontanería lo antes posible, con hora de llegada al llamar, y ofrecemos planes de mantenimiento preventivo para comunidades de vecinos y locales de restauración. La limpieza periódica de arquetas resulta esencial para evitar retornos indeseados de aguas fecales y proliferación de olores insalubres. La respuesta rápida de un instalador autorizado garantiza la seguridad de su hogar."
     ],
     "tasks": [
       "Detección y reparación de fugas de agua ocultas",
@@ -256,7 +256,7 @@ export const services: Service[] = [
       "Solución de humedades por filtraciones",
       "Instalación de termos eléctricos y calentadores",
       "Reformas integrales de baño y cocina",
-      "Averías urgentes 24 horas"
+      "Averías urgentes"
     ],
     "faqs": [
       {

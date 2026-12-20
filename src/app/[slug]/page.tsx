@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title = fit(`Cerrajero Urgente en ${location} 24h | Apertura Sin Romper`, `Cerrajero 24h en ${location} | Apertura Sin Romper`, `Cerrajero Urgente 24h en ${location}`);
     description = `¿Llaves dentro o cerradura rota en ${location}? Apertura de puertas sin daños, cambio de bombines y cerraduras 24h. ${LLEGADA}: ${PHONE_NUMBER}.`;
   } else if (isFontaneria) {
-    title = fit(`Fontanero Urgente en ${location} 24h | Desatascos y Fugas`, `Fontanero 24h en ${location} | Desatascos y Fugas`, `Fontanero y Desatascos 24h en ${location}`);
-    description = `¿Fuga de agua o desagüe atascado en ${location}? Desatascos y desatrancos con máquina, fugas y termos 24h. ${LLEGADA}: ${PHONE_NUMBER}.`;
+    title = fit(`Fontanero Urgente en ${location} | Desatascos y Fugas`, `Fontanero en ${location} | Desatascos y Fugas`, `Fontanero y Desatascos en ${location}`);
+    description = `¿Fuga de agua o desagüe atascado en ${location}? Desatascos y desatrancos con máquina, fugas y termos. ${LLEGADA}: ${PHONE_NUMBER}.`;
   } else if (service.id === 'electricidad') {
     title = fit(`Electricista Urgente en ${location} | Averías y Cuadros`, `Electricista Urgente en ${location}`);
     description = `Electricista en ${location}: apagones, saltos del diferencial, cortocircuitos, cuadros eléctricos y boletines (CIE). Tarifas claras. ${LLEGADA}: ${PHONE_NUMBER}.`;
@@ -105,15 +105,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: `Reparación de persianas y mosquiteras en Manzanares el Real: cintas rotas, lamas caídas, ejes, motores y mallas. Precio cerrado sin intermediarios: ${PHONE_NUMBER}.`
     },
     'fontanero-soto-del-real': {
-      title: 'Desatascos y Fontanero en Soto del Real | Urgente 24h',
-      description: `Desatascos y desatrancos en Soto del Real: fregaderos, inodoros, bajantes y arquetas, con máquina. Fugas y fontanería urgente 24h. ${LLEGADA}: ${PHONE_NUMBER}.`
+      title: 'Desatascos y Fontanero Urgente en Soto del Real',
+      description: `Desatascos y desatrancos en Soto del Real: fregaderos, inodoros, bajantes y arquetas, con máquina. Fugas y fontanería urgente. ${LLEGADA}: ${PHONE_NUMBER}.`
     },
     'fontanero-cercedilla': {
-      title: 'Desatascos y Desatrancos en Cercedilla | Fontanero 24h',
-      description: `¿Desagüe, inodoro o arqueta atascados en Cercedilla? Desatrancos con máquina, fugas y fontanería urgente 24h. ${LLEGADA}: ${PHONE_NUMBER}.`
+      title: 'Desatascos y Desatrancos en Cercedilla | Fontanero',
+      description: `¿Desagüe, inodoro o arqueta atascados en Cercedilla? Desatrancos con máquina, fugas y fontanería urgente. ${LLEGADA}: ${PHONE_NUMBER}.`
     },
     'fontanero-colmenar-viejo': {
-      title: 'Desatascos Urgentes 24h en Colmenar Viejo | Fontanero',
+      title: 'Desatascos Urgentes en Colmenar Viejo | Fontanero',
       description: `Fontanero en Colmenar Viejo: fugas de agua, desatascos con máquina, termos y grifos. Presupuesto claro antes de empezar. Llama al ${PHONE_NUMBER}.`
     },
     'electricista-guadarrama': {
@@ -171,6 +171,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 // Servicios que se venden con visita y presupuesto, no como urgencia 24h
 const PROJECT_SERVICES = ['radon', 'cerramientos', 'pintura'];
+
+// Urgencias sin servicio nocturno (Nacho no atiende 24h, 20/12/2026): no prometer "24h".
+const SIN_24H = ['fontaneria', 'electricidad', 'calderas'];
 
 // Contenido extra para páginas concretas (según Search Console)
 type PageExtra = { h1?: string; heading: string; paragraphs: string[]; faqs: { q: string; a: string }[] };
@@ -485,7 +488,7 @@ function injectContextualLinks(text: string, currentLocationName: string) {
 }
 
 // Trust signals block
-function TrustSignals({ isReforma }: { isReforma: boolean }) {
+function TrustSignals({ isReforma, sin24h = false }: { isReforma: boolean, sin24h?: boolean }) {
   const signals = isReforma ? [
     { icon: "📐", text: "Visita y Medición Gratis" },
     { icon: "👷", text: "Coordinación de Oficios" },
@@ -494,7 +497,7 @@ function TrustSignals({ isReforma }: { isReforma: boolean }) {
     { icon: "⏱️", text: "Cumplimiento de Plazos" },
     { icon: "💳", text: "Financiación a Medida" }
   ] : [
-    { icon: "⚡", text: "Atención urgente 24h" },
+    { icon: "⚡", text: sin24h ? "Atención urgente" : "Atención urgente 24h" },
     { icon: "👷", text: "Técnicos certificados" },
     { icon: "📋", text: "Presupuesto cerrado" },
     { icon: "📝", text: "Garantía de 6 meses" },
@@ -533,7 +536,7 @@ function TrustSignals({ isReforma }: { isReforma: boolean }) {
 }
 
 // Inline CTA Component
-function CTAInline({ serviceName, location, idx, isReforma }: { serviceName: string, location: string, idx: number, isReforma: boolean }) {
+function CTAInline({ serviceName, location, idx, isReforma, sin24h = false }: { serviceName: string, location: string, idx: number, isReforma: boolean, sin24h?: boolean }) {
   if (isReforma) {
     return (
       <div style={{
@@ -587,7 +590,7 @@ function CTAInline({ serviceName, location, idx, isReforma }: { serviceName: str
         🔧 ¿Necesitas solucionar una avería de {serviceName.toLowerCase()} en {location}?
       </h4>
       <p style={{ fontSize: '0.95rem', color: '#475569', marginBottom: '1.5rem', lineHeight: 1.6 }}>
-        No corras riesgos. En <strong>Reparaciones Manzanares</strong> garantizamos asistencia inmediata de urgencias 24 horas y presupuesto cerrado sin compromiso.
+        No corras riesgos. En <strong>Reparaciones Manzanares</strong> {sin24h ? 'atendemos tu urgencia lo antes posible, con hora de llegada al llamar' : 'garantizamos asistencia inmediata de urgencias 24 horas'} y presupuesto cerrado sin compromiso.
       </p>
       <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
         <a href={`tel:${PHONE_RAW}`} 
@@ -831,7 +834,10 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
       a: `Sí. Trabajamos en todo el casco urbano de ${location} y en las urbanizaciones como ${locationData.neighborhoods}.`
     }
   ] : [
-    {
+    SIN_24H.includes(service.id) ? {
+      q: `¿Atendéis urgencias de ${service.name.toLowerCase()} en ${location}?`,
+      a: `Sí. Atendemos urgencias de ${service.name.toLowerCase()} en ${location} y alrededores lo antes posible, también en fin de semana. Al llamar te decimos a qué hora podemos ir.`
+    } : {
       q: `¿Atendéis urgencias de ${service.name.toLowerCase()} en ${location} las 24 horas?`,
       a: `Sí, por supuesto. Nuestro equipo de técnicos de ${service.name.toLowerCase()} atiende de forma urgente las 24 horas del día en ${location} y todas sus zonas de influencia, incluyendo festivos y fines de semana.`
     },
@@ -964,7 +970,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
               ? `Estudio de reformas, diseño de interiores y obras a medida en ${location}. Te ofrecemos asesoramiento técnico profesional, proyectos de medición gratuitos y presupuesto cerrado por contrato.`
               : isProyecto
               ? `Te visitamos en ${location}, valoramos el trabajo y te damos un presupuesto cerrado por escrito, sin compromiso. Un único interlocutor de principio a fin.`
-              : `Servicio técnico urgente las 24h. Solucionamos averías en ${location} (con desplazamientos rápidos por ${locationData.localReferences}) con operarios autorizados. Al llamar te damos una hora de llegada real.`
+              : `${SIN_24H.includes(service.id) ? 'Servicio técnico urgente.' : 'Servicio técnico urgente las 24h.'} Solucionamos averías en ${location} (con desplazamientos rápidos por ${locationData.localReferences}) con operarios autorizados. Al llamar te damos una hora de llegada real.`
             }
           </p>
           <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -1023,7 +1029,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
                 )}
 
                 {/* TRUST SIGNALS BLOCK */}
-                <TrustSignals isReforma={isReforma} />
+                <TrustSignals isReforma={isReforma} sin24h={SIN_24H.includes(service.id)} />
 
                 {/* Render First Batch of Description paragraphs */}
                 {firstBatch.map((p, i) => (
@@ -1064,7 +1070,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
                 )}
 
                 {/* CTA 1 */}
-                <CTAInline serviceName={service.name} location={location} idx={1} isReforma={isReforma} />
+                <CTAInline serviceName={service.name} location={location} idx={1} isReforma={isReforma} sin24h={SIN_24H.includes(service.id)} />
 
                 {/* Render Second Batch of Description paragraphs */}
                 {secondBatch.map((p, i) => (
@@ -1075,7 +1081,7 @@ export default async function ServiceLocationPage({ params }: { params: Promise<
                 <ServicePriceTable serviceName={service.id} />
 
                 {/* CTA 2 */}
-                <CTAInline serviceName={service.name} location={location} idx={2} isReforma={isReforma} />
+                <CTAInline serviceName={service.name} location={location} idx={2} isReforma={isReforma} sin24h={SIN_24H.includes(service.id)} />
 
                 {/* Render Third Batch of Description paragraphs */}
                 {thirdBatch.map((p, i) => (
