@@ -9,18 +9,18 @@ const WA_LINK = `https://wa.me/34${PHONE_RAW}?text=Hola,%20necesito%20informaci%
 
 export const metadata: Metadata = {
   title: {
-    default: 'Reparaciones Manzanares | Fontaneros, Electricistas y Cerrajeros 24h Sierra de Madrid',
+    default: 'Reparaciones Manzanares | Fontaneros, Electricistas y Cerrajeros Sierra de Madrid',
     template: '%s | Reparaciones Manzanares'
   },
-  description: 'Servicio técnico urgente 24h: fontanería, electricidad, cerrajería y calderas en la Sierra de Madrid. Técnicos autorizados 24h sin intermediarios.',
-  keywords: ['fontanero urgente Manzanares', 'electricista 24h Sierra Madrid', 'cerrajero urgente Manzanares el Real', 'reparación calderas', 'manitas a domicilio'],
+  description: 'Servicio técnico urgente: fontanería, electricidad, calderas y cerrajería 24h en la Sierra de Madrid. Técnicos autorizados sin intermediarios.',
+  keywords: ['fontanero urgente Manzanares', 'electricista urgente Sierra Madrid', 'cerrajero urgente Manzanares el Real', 'reparación calderas', 'manitas a domicilio'],
   authors: [{ name: 'Reparaciones Manzanares' }],
   metadataBase: new URL(baseUrl),
   alternates: {
     canonical: baseUrl,
   },
   openGraph: {
-    title: 'Reparaciones Manzanares | Servicio Técnico 24h Sierra de Madrid',
+    title: 'Reparaciones Manzanares | Servicio Técnico Sierra de Madrid',
     description: 'Asistencia técnica inmediata: Fontanería, Electricidad, Cerrajería y Calderas.',
     url: baseUrl,
     siteName: 'Reparaciones Manzanares',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Reparaciones Manzanares | 24h Urgencias',
+    title: 'Reparaciones Manzanares | Urgencias del Hogar',
     description: 'Técnicos especialistas en reparaciones del hogar en la Sierra de Madrid.',
   },
   robots: {
@@ -294,7 +294,7 @@ export default function RootLayout({
                  data-track-event="call"
                  data-track-service="navbar"
                  className="btn btn-accent header-call" style={{ padding: '0.6rem 1.2rem', fontSize: '1rem', whiteSpace: 'nowrap' }}>
-                📞 Llamar 24h
+                📞 Llamar ahora
               </a>
               
               <label htmlFor="mobile-menu-checkbox" className="hamburger-btn" aria-label="Abrir menú de navegación" style={{ display: 'none' }}>
@@ -410,7 +410,7 @@ export default function RootLayout({
             </div>
             
             <div>
-              <h4 style={{ color: 'white', marginBottom: '1.5rem', fontSize: '1.2rem' }}>Oficios 24h</h4>
+              <h4 style={{ color: 'white', marginBottom: '1.5rem', fontSize: '1.2rem' }}>Oficios</h4>
               <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
                 <li><a href="/fontanero-manzanares-el-real" style={{ color: '#A0AEC0', textDecoration: 'none' }}>Fontanería Urgente</a></li>
                 <li><a href="/electricista-manzanares-el-real" style={{ color: '#A0AEC0', textDecoration: 'none' }}>Electricista 24 Horas</a></li>
@@ -504,7 +504,7 @@ export default function RootLayout({
                gap: '0.4rem',
                borderRadius: '8px'
              }}>
-            <span>📞</span> Llamar 24h
+            <span>📞</span> Llamar ahora
           </a>
           <a href={WA_LINK} 
              target="_blank"
