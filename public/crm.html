@@ -1030,6 +1030,17 @@
         <section id="page-estadisticas" class="page">
           <div class="card" style="margin-bottom:1.25rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap;">
+              <div class="card-title" style="margin:0;">Llamadas recibidas cada mes (Zadarma)</div>
+              <div style="display:flex; gap:.5rem;">
+                <button class="btn btn-ghost btn-sm" onclick="copiarLlamadasMes()">Copiar para el informe</button>
+                <button class="btn btn-ghost btn-sm" onclick="renderLlamadasMes(true)">Actualizar</button>
+              </div>
+            </div>
+            <p style="color:var(--text2); font-size:.8rem; margin:.4rem 0 1rem;">Llamadas entrantes reales al número de la empresa, sacadas de la centralita de Zadarma (no cuenta tu móvil ni los números de prueba). "Personas" son números distintos.</p>
+            <div id="llamadas-mes"><p style="color:var(--text2); font-size:.85rem;">Cargando…</p></div>
+          </div>
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap;">
               <div class="card-title" style="margin:0;">Llamadas y WhatsApp desde la web</div>
               <div style="display:flex; align-items:center; gap:.5rem;">
                 <button class="btn btn-ghost btn-sm" onclick="cambiarMesClics(-1)">‹</button>
@@ -2339,12 +2350,15 @@
       // Render Call log
       const callList = document.getElementById('f-calls-list');
       if (contact.llamadas && contact.llamadas.length > 0) {
-        callList.innerHTML = contact.llamadas.map(c => `
+        callList.innerHTML = contact.llamadas.map(c => {
+          const conAudio = c.zadarmaId && !/^LLAMADA PERDIDA/.test(c.text || '');
+          return `
           <div class="call-item">
             <div class="call-date">${fmtDateTime(c.date)}</div>
             <div>${escapeHtml(c.text)}</div>
-          </div>
-        `).reverse().join('');
+            ${conAudio ? `<div class="no-print" style="margin-top:4px;"><button class="btn btn-ghost btn-sm" data-pbx="${escapeHtml(c.zadarmaId)}" onclick="escucharGrabacion(this)">▶ Escuchar</button><div class="grabacion"></div></div>` : ''}
+          </div>`;
+        }).reverse().join('');
       } else {
         callList.innerHTML = '<p style="color:var(--text2); font-size:.8rem;">Sin registro de llamadas.</p>';
       }
@@ -2919,8 +2933,94 @@
         </div>`;
     }
 
+    // ─── Llamadas recibidas por mes (estadísticas de Zadarma vía /api/zadarma/llamadas) ───
+    let llamadasMesDatos = null;
+    function nombreMes(clave) {
+      const [y, m] = clave.split('-').map(Number);
+      const t = new Date(y, m - 1, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    function duracionMedia(m) {
+      if (!m.contestadas) return '–';
+      const s = Math.round(m.segundosContestadas / m.contestadas);
+      return s >= 60 ? Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s' : s + ' s';
+    }
+    async function renderLlamadasMes(refrescar) {
+      const box = document.getElementById('llamadas-mes');
+      if (refrescar) box.innerHTML = '<p style="color:var(--text2); font-size:.85rem;">Cargando…</p>';
+      let r;
+      try {
+        const res = await fetch('/api/zadarma/llamadas' + (refrescar ? '?refrescar=1' : ''), { headers: getCrmHeaders() });
+        r = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(r.error || res.status);
+      } catch (e) {
+        box.innerHTML = '<p style="color:var(--text2); font-size:.85rem;">No se han podido leer las llamadas de Zadarma (' + escapeHtml(String(e.message || e)) + ').</p>';
+        return;
+      }
+      llamadasMesDatos = r.meses || [];
+      // Quitamos los meses vacíos del principio (antes de tener Zadarma).
+      while (llamadasMesDatos.length > 1 && !llamadasMesDatos[0].llamadas) llamadasMesDatos.shift();
+      const filas = llamadasMesDatos.slice().reverse().map(m => {
+        const pct = m.llamadas ? Math.round((m.perdidas / m.llamadas) * 100) : 0;
+        return `<tr>
+          <td>${nombreMes(m.mes)}</td>
+          <td style="text-align:right;"><strong>${m.llamadas}</strong></td>
+          <td style="text-align:right;">${m.personas}</td>
+          <td style="text-align:right;">${m.contestadas}</td>
+          <td style="text-align:right;">${m.perdidas}${m.llamadas ? ' <span style="color:var(--text2);">(' + pct + '%)</span>' : ''}</td>
+          <td style="text-align:right;">${duracionMedia(m)}</td>
+        </tr>`;
+      }).join('');
+      box.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="data-table" style="width:100%;">
+            <thead><tr><th>Mes</th><th style="text-align:right;">Llamadas</th><th style="text-align:right;">Personas</th><th style="text-align:right;">Contestadas</th><th style="text-align:right;">Perdidas</th><th style="text-align:right;">Duración media</th></tr></thead>
+            <tbody>${filas}</tbody>
+          </table>
+        </div>
+        <p style="color:var(--text2); font-size:.75rem; margin-top:.5rem;">El mes en curso va hasta hoy. Datos de ${fmtDateTime(r.actualizado)}.</p>`;
+    }
+    function copiarLlamadasMes() {
+      if (!llamadasMesDatos) return;
+      const texto = ['Mes\tLlamadas\tPersonas\tContestadas\tPerdidas\tDuración media']
+        .concat(llamadasMesDatos.filter(m => m.llamadas).map(m =>
+          [nombreMes(m.mes), m.llamadas, m.personas, m.contestadas, m.perdidas, duracionMedia(m)].join('\t')))
+        .join('\n');
+      navigator.clipboard.writeText(texto).then(
+        () => showToast('Copiado. Pégalo en el informe o en una hoja de cálculo.'),
+        () => showToast('No se ha podido copiar.')
+      );
+    }
+
+    // ─── Grabación de una llamada de Zadarma en la ficha ───
+    async function escucharGrabacion(btn) {
+      const pbx = btn.dataset.pbx;
+      const caja = btn.parentElement.querySelector('.grabacion');
+      btn.disabled = true;
+      btn.textContent = 'Buscando…';
+      try {
+        const res = await fetch('/api/zadarma/grabacion?pbx=' + encodeURIComponent(pbx), { headers: getCrmHeaders() });
+        const r = await res.json().catch(() => ({}));
+        if (res.status === 404) {
+          caja.innerHTML = '<span style="color:var(--text2); font-size:.78rem;">Esta llamada no tiene grabación en Zadarma.</span>';
+          btn.remove();
+          return;
+        }
+        if (!res.ok) throw new Error(r.error || res.status);
+        caja.innerHTML = r.enlaces.map(l => `<audio controls preload="none" style="width:100%; margin-top:6px;" src="${escapeHtml(l)}"></audio>`).join('');
+        btn.remove();
+        const audio = caja.querySelector('audio');
+        if (audio) audio.play().catch(() => {});
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = '▶ Escuchar';
+        caja.innerHTML = '<span style="color:var(--red); font-size:.78rem;">No se ha podido cargar (' + escapeHtml(String(e.message || e)) + ').</span>';
+      }
+    }
+
     async function renderEstadisticas() {
       renderClicsWeb();
+      renderLlamadasMes(false);
       const list = await getAll("contactos");
       if (list.length === 0) {
         const placeholder = '<p style="color:var(--text2); font-size:.85rem;">Carga datos para visualizar estadísticas.</p>';
