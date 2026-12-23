@@ -93,12 +93,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: 'Cerrajeros 24h en Guadarrama: abrimos puertas sin romper, cerraduras bloqueadas por el frío y cambio de bombín. 24h: ' + PHONE_NUMBER + '.'
     },
     'electricista-collado-villalba': {
-      title: 'Electricistas en Collado Villalba | Averías y Cuadros',
+      title: 'Electricista Urgente en Collado Villalba | Averías y Cuadros',
       description: `¿Avería eléctrica en Collado Villalba? Cuadros, cortocircuitos y boletines con tarifas claras. ${LLEGADA}: ${PHONE_NUMBER}.`
     },
     'persianista-miraflores-de-la-sierra': {
       title: 'Persianas y Mosquiteras en Miraflores de la Sierra',
       description: `Reparación de persianas y mosquiteras en Miraflores de la Sierra: cintas rotas, lamas caídas, motores y mallas. Precio cerrado sin intermediarios: ${PHONE_NUMBER}.`
+    },
+    'persianista-mataelpino': {
+      title: 'Reparación de Persianas en Mataelpino | Precio Cerrado',
+      description: `¿Persiana atascada, cinta rota o lamas caídas en Mataelpino? La arreglamos en tu casa con precio cerrado antes de empezar. Llama al ${PHONE_NUMBER}.`
     },
     'persianista-manzanares-el-real': {
       title: 'Persianas y Mosquiteras en Manzanares el Real',
@@ -214,6 +218,25 @@ const desatascosExtra = (loc: string, palabra: string): PageExtra => ({
     }
   ]
 });
+
+// El Boalo: Google no mostraba /fontanero-el-boalo (0 impresiones a 23/12) y usaba la de cerrajero.
+const fontaneroBoaloExtra: PageExtra = {
+  heading: 'Fontanero en El Boalo, Cerceda y Mataelpino',
+  paragraphs: [
+    'Damos servicio de fontanería en todo el municipio: el casco de El Boalo, San Muriel, El Reajo del Roble, Cerceda y Mataelpino. Arreglamos fugas de agua, tuberías reventadas por las heladas, cisternas y grifos que gotean, termos eléctricos y desagües atascados.',
+    'En las casas con parcela de El Boalo lo que más vemos en invierno son tuberías y llaves de jardín reventadas por el hielo, y arquetas atascadas por raíces. Si tienes una fuga, cierra la llave general y llámanos: te damos hora de llegada al llamar y el precio antes de empezar.'
+  ],
+  faqs: [
+    {
+      q: '¿Qué hago si se me revienta una tubería por la helada en El Boalo?',
+      a: 'Cierra la llave general de paso (suele estar junto al contador o en la arqueta de la entrada) y, si el agua llega a enchufes o al cuadro, baja el interruptor general de la luz. Después llámanos: localizamos la rotura, cambiamos el tramo dañado y te explicamos cómo proteger esa tubería para el resto del invierno.'
+    },
+    {
+      q: '¿También vais a Cerceda y Mataelpino?',
+      a: 'Sí. Cerceda y Mataelpino son parte del municipio de El Boalo y vamos a los tres núcleos y a sus urbanizaciones con el mismo precio y las mismas condiciones.'
+    }
+  ]
+};
 
 // Páginas de reformas con más búsquedas: texto propio, precios orientativos y preguntas locales.
 // Precios orientativos estimados el 01/12/2026, pendientes de confirmar con Nacho (Rodrimar).
@@ -421,6 +444,16 @@ const pageExtras: Record<string, PageExtra> = {
       a: `Sí. Es muy habitual. Nos dejas las llaves, te mandamos fotos del avance por WhatsApp y solo te pedimos que vengas a decidir los acabados y a la entrega. El precio y las fechas quedan cerrados por escrito antes de empezar.`
     }
   ),
+  'reformas-integrales-moralzarzal': reformasExtra(
+    'Moralzarzal',
+    `En Moralzarzal hacemos reformas de baño y cocina, reformas completas de pisos y chalets, y trabajos más pequeños como alicatar, cambiar suelos o pintar. Te visitamos sin coste, medimos y te damos un presupuesto cerrado y por escrito, con lo que incluye y lo que no.`,
+    `En Moralzarzal hay sobre todo chalets y adosados con 20 o 30 años: baños con bañera, cocinas cerradas y ventanas que dejan pasar el frío. Lo que más se pide es cambiar la bañera por plato de ducha, abrir la cocina al salón y mejorar el aislamiento. En las casas con parcela revisamos antes humedades y tejado, que con los inviernos de la sierra es lo primero que da guerra.`,
+    {
+      q: `¿Cuánto se tarda en reformar un baño en Moralzarzal?`,
+      a: `Una reforma de baño completa suele llevar entre 7 y 12 días laborables, según el tamaño y si hay que cambiar tuberías. Un cambio de bañera por plato de ducha se hace en 1 o 2 días. Te damos fecha de inicio y de fin por escrito antes de empezar.`
+    }
+  ),
+  'fontanero-el-boalo': fontaneroBoaloExtra,
   'fontanero-soto-del-real': desatascosExtra('Soto del Real', 'Desatascos'),
   'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
   'cerramientos-pvc-collado-villalba': aluminioExtra('Collado Villalba'),
