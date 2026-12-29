@@ -2766,7 +2766,8 @@
     function calcularBeneficiosDesglosados(c) {
       const vacio = { fijo: 0, porcentaje: 0, total: 0, pct: 0 };
       const estado = (c.estado || '').toLowerCase();
-      if (estado.includes('no interesado') || estado.includes('descartado')) return vacio;
+      // Rechazado, No interesado o Descartado: el lead no se cobra al partner, sea cual sea el motivo.
+      if (estado.includes('no interesado') || estado.includes('descartado') || estado.includes('rechazado')) return vacio;
       const s = (c.servicio || '').toLowerCase();
       const f = parseFloat(c.facturado) || 0;
       const p = parseFloat(c.presupuesto) || 0;
@@ -2801,7 +2802,6 @@
           }
         }
       } else if ((c.fecha || '') < FECHA_ACUERDOS) {
-        if (estado.includes('rechazado')) return vacio;
         if (esReforma(c.servicio) || (s.includes('cerraj') && (s.includes('puerta') || s.includes('garaje')))) {
           pct = esOrigenAmigo(c.origen) ? 0.02 : 0.05;
         } else if (s.includes('cerraj')) {
