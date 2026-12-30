@@ -238,6 +238,25 @@ const fontaneroBoaloExtra: PageExtra = {
   ]
 };
 
+// Persianas en pueblos donde Google enseñaba otra página (cerrajero, manitas) en vez de la de persianas (30/12/2026).
+const persianasExtra = (loc: string, local: string): PageExtra => ({
+  heading: `Reparación de persianas en ${loc}`,
+  paragraphs: [
+    `En ${loc} reparamos persianas en casa: cintas rotas, lamas caídas o partidas, persianas atascadas o que suben torcidas, ejes y poleas, y motores que no responden. También arreglamos y cambiamos mosquiteras. Te decimos el precio cerrado antes de empezar y casi siempre lo dejamos arreglado en la misma visita.`,
+    local
+  ],
+  faqs: [
+    {
+      q: `¿Cuánto cuesta arreglar una persiana en ${loc}?`,
+      a: `Depende de lo que esté roto: cambiar una cinta es lo más sencillo y barato; cambiar lamas, el eje o motorizarla cuesta más. Al llamar nos cuentas qué le pasa y te damos una idea del precio, y en casa te lo confirmamos cerrado antes de tocar nada.`
+    },
+    {
+      q: `¿Vale la pena motorizar las persianas de una casa en ${loc}?`,
+      a: `En persianas grandes o pesadas, sí: el motor se mete dentro del eje, se acaban las cintas rotas y puedes subirlas y bajarlas con un interruptor o un mando. Se puede hacer en la persiana que ya tienes, sin obra.`
+    }
+  ]
+});
+
 // Páginas de reformas con más búsquedas: texto propio, precios orientativos y preguntas locales.
 // Precios orientativos estimados el 01/12/2026, pendientes de confirmar con Nacho (Rodrimar).
 const reformasExtra = (loc: string, intro: string, local: string, faqLocal: { q: string; a: string }): PageExtra => ({
@@ -453,7 +472,32 @@ const pageExtras: Record<string, PageExtra> = {
       a: `Una reforma de baño completa suele llevar entre 7 y 12 días laborables, según el tamaño y si hay que cambiar tuberías. Un cambio de bañera por plato de ducha se hace en 1 o 2 días. Te damos fecha de inicio y de fin por escrito antes de empezar.`
     }
   ),
+  'reformas-integrales-navacerrada': reformasExtra(
+    'Navacerrada',
+    `En Navacerrada hacemos reformas completas de chalets, pisos y casas de segunda residencia, y también trabajos más pequeños: cambiar la bañera por un plato de ducha, renovar una cocina, cambiar suelos o pintar. Te visitamos sin coste, medimos y te damos un presupuesto cerrado y por escrito, con lo que incluye y lo que no.`,
+    `Muchas casas de Navacerrada, en el casco, en La Barranca o en la urbanización Reajo del Cabo, se hicieron hace décadas para pasar el verano y hoy se viven todo el año. Al reformarlas lo que más se pide es aislar del frío (fachada, ventanas y techos), cambiar la calefacción y poner al día baños y cocinas. Con la nieve y el hielo del puerto, revisamos antes tejado y humedades, que es lo que más sorpresas da.`,
+    {
+      q: `¿Podéis hacer la reforma de mi casa de Navacerrada si no vivo allí?`,
+      a: `Sí, es muy habitual. Nos dejas las llaves, te mandamos fotos del avance por WhatsApp y solo te pedimos que vengas a elegir acabados y a la entrega. Precio y fechas quedan cerrados por escrito antes de empezar.`
+    }
+  ),
   'fontanero-el-boalo': fontaneroBoaloExtra,
+  'persianista-el-boalo': persianasExtra(
+    'El Boalo',
+    `Vamos al casco de El Boalo, a San Muriel y a El Reajo del Roble, y también a Cerceda y Mataelpino. En las casas de la zona, con el frío del invierno, lo que más vemos son persianas que se congelan o se atascan, cintas gastadas y cajones que dejan pasar el aire: si hace falta, aislamos el cajón para que no se escape el calor.`
+  ),
+  'persianista-cerceda': persianasExtra(
+    'Cerceda',
+    `Damos servicio en todo Cerceda: Las Portilleras, Los Berrocales, El Terronal, la urbanización El Guerrero y el centro. En los chalets de la zona hay muchas persianas grandes de aluminio y de PVC con años: cambiamos lamas sueltas, ejes doblados y, si quieres, las motorizamos para que no vuelva a romperse la cinta.`
+  ),
+  'persianista-becerril-de-la-sierra': persianasExtra(
+    'Becerril de la Sierra',
+    `Vamos al casco urbano, a Las Mercedes, El Carrizo, Vista Real y Los Escoriales. En Becerril abundan las casas con ventanales y persianas pesadas, que son las que más rompen la cinta: te proponemos cambiarla o poner un motor, según lo que uses la persiana y lo que quieras gastar.`
+  ),
+  'persianista-alpedrete': persianasExtra(
+    'Alpedrete',
+    `Damos servicio en todo Alpedrete: Mataespesa, Los Llanos, El Cañal, Valdencina, Los Negrales, La Laja y la zona de la Estación. En pisos y adosados lo más habitual son cintas rotas y lamas partidas; en chalets, motores que fallan y persianas de terraza que se descuelgan.`
+  ),
   'fontanero-soto-del-real': desatascosExtra('Soto del Real', 'Desatascos'),
   'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
   'cerramientos-pvc-collado-villalba': aluminioExtra('Collado Villalba'),
