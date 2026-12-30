@@ -453,6 +453,15 @@ const pageExtras: Record<string, PageExtra> = {
       a: `Una reforma de baño completa suele llevar entre 7 y 12 días laborables, según el tamaño y si hay que cambiar tuberías. Un cambio de bañera por plato de ducha se hace en 1 o 2 días. Te damos fecha de inicio y de fin por escrito antes de empezar.`
     }
   ),
+  'reformas-integrales-navacerrada': reformasExtra(
+    'Navacerrada',
+    `En Navacerrada hacemos reformas completas de chalets, pisos y casas de segunda residencia, y también trabajos más pequeños: cambiar la bañera por un plato de ducha, renovar una cocina, cambiar suelos o pintar. Te visitamos sin coste, medimos y te damos un presupuesto cerrado y por escrito, con lo que incluye y lo que no.`,
+    `Muchas casas de Navacerrada, en el casco, en La Barranca o en la urbanización Reajo del Cabo, se hicieron hace décadas para pasar el verano y hoy se viven todo el año. Al reformarlas lo que más se pide es aislar del frío (fachada, ventanas y techos), cambiar la calefacción y poner al día baños y cocinas. Con la nieve y el hielo del puerto, revisamos antes tejado y humedades, que es lo que más sorpresas da.`,
+    {
+      q: `¿Podéis hacer la reforma de mi casa de Navacerrada si no vivo allí?`,
+      a: `Sí, es muy habitual. Nos dejas las llaves, te mandamos fotos del avance por WhatsApp y solo te pedimos que vengas a elegir acabados y a la entrega. Precio y fechas quedan cerrados por escrito antes de empezar.`
+    }
+  ),
   'fontanero-el-boalo': fontaneroBoaloExtra,
   'fontanero-soto-del-real': desatascosExtra('Soto del Real', 'Desatascos'),
   'fontanero-cercedilla': desatascosExtra('Cercedilla', 'Desatascos y desatrancos'),
